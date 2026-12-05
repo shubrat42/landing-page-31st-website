@@ -1,0 +1,6 @@
+.DS_Store
+.imgwork/
+.venv-img/
+WhatsApp Image*.jpeg
+.git/
+.vercel/

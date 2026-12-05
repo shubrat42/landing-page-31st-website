@@ -504,143 +504,75 @@
       color: var(--muted);
     }
 
-    /* ---------- Printed menu gallery ---------- */
-    .menu-gallery {
+    /* ---------- Dish gallery ---------- */
+    .dish-gallery {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
-    .menu-card {
-      display: flex;
-      border: 1px solid rgba(201, 162, 39, 0.16);
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+    .dish-card {
+      position: relative;
+      margin: 0;
       overflow: hidden;
+      border: 1px solid rgba(201, 162, 39, 0.16);
+      border-radius: 16px;
+      background: #0b0b0e;
       transition: transform 0.5s var(--ease), border-color 0.5s, box-shadow 0.5s;
     }
-    .menu-card:hover {
+    .dish-card:hover {
       transform: translateY(-3px);
       border-color: rgba(201, 162, 39, 0.36);
       box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.95);
     }
-    .menu-card-open {
-      appearance: none;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      padding: 12px 12px 0;
-      border: 0;
-      background: none;
-      color: inherit;
-      font: inherit;
-      text-align: left;
-      cursor: zoom-in;
-    }
-    .menu-frame {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: clamp(230px, 24vw, 320px);
-      padding: 14px;
-      border-radius: 10px;
-      background: radial-gradient(120% 90% at 50% 0%, #f8f2e5 0%, #e8dfcb 100%);
-      overflow: hidden;
-    }
-    .menu-frame img {
+    .dish-card img {
       display: block;
-      width: auto;
+      width: 100%;
       height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      box-shadow: 0 12px 26px -12px rgba(40, 29, 12, 0.55);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
       transition: transform 0.9s var(--ease);
     }
-    .menu-card:hover .menu-frame img { transform: scale(1.02); }
-    .menu-cap {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 15px 4px 17px;
-    }
-    .menu-cap-num {
-      font-size: 0.56rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--gold-soft);
-    }
-    .menu-cap-name {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      line-height: 1.25;
-      color: #f4eee2;
-    }
-    .menu-cap-view {
-      margin-left: auto;
-      padding-bottom: 2px;
-      border-bottom: 1px solid rgba(201, 162, 39, 0.42);
-      font-size: 0.55rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted-dim);
-      white-space: nowrap;
-    }
-    .menu-card:hover .menu-cap-view { color: var(--gold-soft); }
-
-    /* ---------- Menu lightbox ---------- */
-    .lightbox {
-      max-width: min(92vw, 880px);
-      max-height: 92vh;
-      padding: 0;
-      border: 1px solid rgba(201, 162, 39, 0.28);
-      border-radius: 16px;
-      background: #0d0d10;
-      color: var(--champagne);
-      box-shadow: 0 40px 90px -30px #000;
-      overflow: visible;
-    }
-    .lightbox::backdrop {
-      background: rgba(4, 4, 6, 0.88);
-      backdrop-filter: blur(6px);
-    }
-    .lb-inner { position: relative; padding: 14px 14px 12px; }
-    .lightbox img {
-      display: block;
-      width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #efe7d6;
-    }
-    .lightbox p {
-      margin-top: 12px;
-      font-size: 0.64rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-    }
-    .lb-btn {
+    .dish-card:hover img { transform: scale(1.045); }
+    .dish-shade {
       position: absolute;
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(201, 162, 39, 0.35);
-      border-radius: 50%;
-      background: rgba(10, 10, 12, 0.78);
-      color: var(--champagne);
-      font-size: 1rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: background 0.3s, color 0.3s;
+      inset: auto 0 0;
+      height: 68%;
+      background: linear-gradient(180deg, transparent, rgba(5, 5, 7, 0.9) 66%);
+      pointer-events: none;
     }
-    .lb-btn:hover { background: rgba(201, 162, 39, 0.92); color: #14110a; }
-    .lb-close { top: 24px; right: 24px; }
-    .lb-prev { left: 24px; top: 45%; }
-    .lb-next { right: 24px; top: 45%; }
+    .dish-meta {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 14px 15px 16px;
+    }
+    .dish-tag {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 3px 8px;
+      border: 1px solid rgba(201, 162, 39, 0.42);
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.6);
+      font-size: 0.5rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      backdrop-filter: blur(4px);
+    }
+    .dish-meta h4 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 0.98rem;
+      line-height: 1.3;
+      color: #f6f0e4;
+    }
+    .dish-note {
+      margin-top: 13px;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--muted-dim);
+    }
 
     /* ---------- Menu ---------- */
     .menu-block { margin-top: clamp(56px, 7vw, 88px); }
@@ -1157,8 +1089,8 @@
       transition-delay: var(--d, 0s);
     }
     .js .reveal.in { opacity: 1; transform: none; }
-    .exp-card:nth-child(2), .menu-card:nth-child(2) { --d: 0.06s; }
-    .exp-card:nth-child(3), .menu-card:nth-child(3) { --d: 0.12s; }
+    .exp-card:nth-child(2) { --d: 0.06s; }
+    .exp-card:nth-child(3) { --d: 0.12s; }
     .exp-card:nth-child(4) { --d: 0.18s; }
     .exp-card:nth-child(5) { --d: 0.24s; }
     .exp-card:nth-child(6) { --d: 0.3s; }
@@ -1172,8 +1104,7 @@
       }
       .sec-head .sec-sub { max-width: 60ch; }
       .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .menu-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .menu-card:last-child { grid-column: 1 / -1; }
+      .dish-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .priv-grid { grid-template-columns: 1fr; gap: 30px; }
       .priv-col + .priv-col {
         padding-left: 0;
@@ -1236,11 +1167,10 @@
 
     @media (max-width: 640px) {
       .exp-grid { grid-template-columns: 1fr; }
-      .menu-gallery { grid-template-columns: 1fr; gap: 12px; }
-      .menu-card:last-child { grid-column: auto; }
-      .menu-frame { height: clamp(220px, 62vw, 330px); }
-      .lb-prev { left: 18px; top: 42%; }
-      .lb-next { right: 18px; top: 42%; }
+      .dish-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .dish-meta { padding: 10px 11px 12px; }
+      .dish-meta h4 { font-size: 0.84rem; }
+      .dish-tag { font-size: 0.45rem; letter-spacing: 0.14em; margin-bottom: 5px; }
       .brand-main { font-size: 1.06rem; }
       .brand-sub { font-size: 0.5rem; letter-spacing: 0.36em; }
       .btn-sm { padding: 10px 15px; font-size: 0.56rem; }
@@ -1429,60 +1359,109 @@
         </div>
 
         <div class="menu-title-row reveal">
-          <h3>The Printed Menu</h3>
-          <span>Tap any page to enlarge</span>
+          <h3>From the Kitchen &amp; Bar</h3>
+          <span>Unlimited &middot; 31 December</span>
         </div>
 
-        <div class="menu-gallery reveal" aria-label="Photographs of the printed menu">
-          <div class="menu-card">
-            <button class="menu-card-open" type="button" data-caption="Drinks &amp; bar brands">
-              <span class="menu-frame">
-                <img src="assets/menu-drinks.jpg" alt="Printed drinks page listing pint beer, whisky, rum, vodka, brandy, wine and breezers" width="743" height="428" loading="lazy" decoding="async" />
-              </span>
-              <span class="menu-cap">
-                <span class="menu-cap-num">01</span>
-                <span class="menu-cap-name">Drinks &amp; Bar</span>
-                <span class="menu-cap-view">View</span>
-              </span>
-            </button>
-          </div>
-
-          <div class="menu-card">
-            <button class="menu-card-open" type="button" data-caption="Breads, sides &amp; desserts">
-              <span class="menu-frame">
-                <img src="assets/menu-breads-desserts.jpg" alt="Printed menu page with breads, rice and noodles, sides and salads, and desserts" width="752" height="698" loading="lazy" decoding="async" />
-              </span>
-              <span class="menu-cap">
-                <span class="menu-cap-num">02</span>
-                <span class="menu-cap-name">Breads, Sides &amp; Desserts</span>
-                <span class="menu-cap-view">View</span>
-              </span>
-            </button>
-          </div>
-
-          <div class="menu-card">
-            <button class="menu-card-open" type="button" data-caption="Event menu &mdash; welcome drinks to mains">
-              <span class="menu-frame">
-                <img src="assets/menu-event-menu.jpg" alt="Printed event menu covering welcome drinks, soups, veg and non-veg starters, and main courses" width="772" height="930" loading="lazy" decoding="async" />
-              </span>
-              <span class="menu-cap">
-                <span class="menu-cap-num">03</span>
-                <span class="menu-cap-name">The Event Menu</span>
-                <span class="menu-cap-view">View</span>
-              </span>
-            </button>
-          </div>
+        <div class="dish-gallery reveal" aria-label="Photographs of dishes and drinks on the menu">
+          <figure class="dish-card">
+            <img src="assets/paneer-chilli.jpg" alt="Chilli paneer with capsicum, onion and green chilli in a sizzling black plate" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Veg Starter</span>
+              <h4>Paneer Chilli</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/hara-bhara-kabab.jpg" alt="Spinach and green pea kababs with mint chutney and pomegranate on a slate plate" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Veg Starter</span>
+              <h4>Hara Bhara Kabab</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/chicken-tandoori.jpg" alt="Charred tandoori chicken with lemon, onion rings and mint chutney" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Non-Veg Starter</span>
+              <h4>Chicken Tandoori</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/fish-koliwada.jpg" alt="Crisp golden fried fish koliwada with lime wedges and green chutney" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Non-Veg Starter</span>
+              <h4>Fish Koliwada (Rawas)</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/prawns-tawa.jpg" alt="Tawa prawns in a spicy red masala served in a copper pan" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Non-Veg Starter</span>
+              <h4>Prawns Tawa</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/paneer-handi.jpg" alt="Paneer cubes in a creamy tomato gravy in a copper handi" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Veg Main</span>
+              <h4>Paneer Handi</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/mutton-roganjosh.jpg" alt="Dark red mutton rogan josh with coriander in a copper bowl" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Non-Veg Main</span>
+              <h4>Mutton Roganjosh</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/schezwan-noodles.jpg" alt="Schezwan hakka noodles with peppers, cabbage and spring onion" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Breads &amp; Noodles</span>
+              <h4>Schezwan Noodles</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/gajar-halwa.jpg" alt="Warm gajar halwa topped with pistachio and almond in a clay bowl" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Dessert</span>
+              <h4>Gajar Halwa</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/caramel-custard.jpg" alt="Caramel custard in a pool of amber caramel on a white plate" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Dessert</span>
+              <h4>Caramel Custard</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/mocktail.jpg" alt="Mint and lime mocktail with crushed ice on the rooftop at night" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Welcome Drinks</span>
+              <h4>Mocktails</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/whisky.jpg" alt="Whisky on the rocks in a crystal tumbler at the bar" width="760" height="760" loading="lazy" decoding="async" />
+            <span class="dish-shade" aria-hidden="true"></span>
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Premium Bar</span>
+              <h4>Whisky &amp; Spirits</h4>
+            </figcaption>
+          </figure>
         </div>
-
-        <dialog class="lightbox" id="menuLightbox" aria-label="Enlarged menu page">
-          <div class="lb-inner">
-            <img id="lbImage" src="assets/menu-drinks.jpg" alt="" width="743" height="428" />
-            <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close the enlarged menu">&#10005;</button>
-            <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous menu page">&#8249;</button>
-            <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next menu page">&#8250;</button>
-            <p id="lbCaption">Drinks &amp; bar brands</p>
-          </div>
-        </dialog>
+        <p class="dish-note">Representative photographs &mdash; the full menu is served on the night.</p>
 
         <div class="menu-block">
           <div class="menu-title-row reveal">
@@ -1996,51 +1975,6 @@
         launcher.click();
         launcher.remove();
       });
-
-      /* ---------- Printed menu lightbox ---------- */
-      var menuButtons = Array.prototype.slice.call(document.querySelectorAll('.menu-card-open'));
-      var lightbox = document.getElementById('menuLightbox');
-      if (menuButtons.length && lightbox && typeof lightbox.showModal === 'function') {
-        var lbImage = document.getElementById('lbImage');
-        var lbCaption = document.getElementById('lbCaption');
-        var lbIndex = 0;
-
-        var showMenuPage = function (index) {
-          lbIndex = (index + menuButtons.length) % menuButtons.length;
-          var button = menuButtons[lbIndex];
-          var img = button.querySelector('img');
-          lbImage.src = img.getAttribute('src');
-          lbImage.alt = img.getAttribute('alt');
-          lbCaption.innerHTML = button.getAttribute('data-caption') || '';
-        };
-
-        menuButtons.forEach(function (button, index) {
-          button.addEventListener('click', function () {
-            showMenuPage(index);
-            lightbox.showModal();
-          });
-        });
-
-        document.getElementById('lbClose').addEventListener('click', function () {
-          lightbox.close();
-        });
-        document.getElementById('lbPrev').addEventListener('click', function () {
-          showMenuPage(lbIndex - 1);
-        });
-        document.getElementById('lbNext').addEventListener('click', function () {
-          showMenuPage(lbIndex + 1);
-        });
-
-        // Clicking the dimmed backdrop (outside the panel) closes the dialog.
-        lightbox.addEventListener('click', function (event) {
-          if (event.target === lightbox) lightbox.close();
-        });
-
-        lightbox.addEventListener('keydown', function (event) {
-          if (event.key === 'ArrowLeft') { event.preventDefault(); showMenuPage(lbIndex - 1); }
-          if (event.key === 'ArrowRight') { event.preventDefault(); showMenuPage(lbIndex + 1); }
-        });
-      }
 
       /* ---------- Footer year ---------- */
       var yearEl = document.getElementById('year');
