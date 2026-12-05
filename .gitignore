@@ -3,5 +3,7 @@
 .imgwork/
 .venv-img/
 WhatsApp Image*.jpeg
+0000*.jpg
+photos of rooms/
 .vercel
 .env*
