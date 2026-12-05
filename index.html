@@ -238,22 +238,8 @@
       gap: 24px;
       height: 78px;
     }
-    .brand { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1.15; }
-    .brand-main {
-      font-family: var(--serif);
-      font-size: 1.18rem;
-      font-weight: 400;
-      letter-spacing: 0.015em;
-      color: var(--champagne);
-    }
-    .brand-sub {
-      font-size: 0.53rem;
-      font-weight: 500;
-      letter-spacing: 0.44em;
-      text-transform: uppercase;
-      color: var(--gold);
-      padding-left: 0.25em;
-    }
+    .brand { display: inline-flex; align-items: center; }
+    .brand-logo { height: 62px; width: auto; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -1037,22 +1023,9 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .foot-brand .name {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: var(--champagne);
-      line-height: 1.2;
-    }
-    .foot-brand .place {
-      font-size: 0.56rem;
-      font-weight: 500;
-      letter-spacing: 0.38em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
+    .foot-logo { width: 178px; height: auto; }
     .foot-tag {
       max-width: 30ch;
       font-size: 0.82rem;
@@ -1220,6 +1193,7 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .head-inner { height: 70px; }
+      .brand-logo { height: 54px; }
       .hero { padding-top: 118px; }
       .scroll-cue { display: none; }
     }
@@ -1279,8 +1253,8 @@
       .dish-meta { padding: 10px 11px 12px; }
       .dish-meta h4 { font-size: 0.84rem; }
       .dish-tag { font-size: 0.45rem; letter-spacing: 0.14em; margin-bottom: 5px; }
-      .brand-main { font-size: 1.06rem; }
-      .brand-sub { font-size: 0.5rem; letter-spacing: 0.36em; }
+      .brand-logo { height: 48px; }
+      .foot-logo { width: 158px; }
       .btn-sm { padding: 10px 15px; font-size: 0.56rem; }
       .priv-value { font-size: clamp(2.9rem, 13vw, 4rem); }
       .priv-value.plus { font-size: clamp(2.4rem, 10vw, 3.2rem); }
@@ -1334,8 +1308,7 @@
   <header class="site-head" id="siteHead">
     <div class="shell head-inner">
       <a class="brand" href="#top" aria-label="Modern Lunch Home Panvel — back to top">
-        <span class="brand-main">Modern Lunch Home</span>
-        <span class="brand-sub">Panvel</span>
+        <img class="brand-logo" src="assets/logo.png" alt="Modern Lunch Home — Family Restaurant &amp; Bar" width="720" height="381" />
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="#experience">The Experience</a>
@@ -2236,10 +2209,9 @@
     <div class="shell">
       <div class="foot-top">
         <div>
-          <p class="foot-brand">
-            <span class="name">Modern Lunch Home</span>
-            <span class="place">Panvel</span>
-          </p>
+          <div class="foot-brand">
+            <img class="foot-logo" src="assets/logo.png" alt="Modern Lunch Home — Family Restaurant &amp; Bar" width="720" height="381" loading="lazy" decoding="async" />
+          </div>
           <p class="foot-tag">A refined New Year’s Eve on the rooftop. Good food, good company, no noise.</p>
         </div>
 
