@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Year’s Eve Rooftop · Modern Lunch Home Panvel</title>
+  <meta name="description" content="An exclusive 31st December rooftop experience at Modern Lunch Home Panvel. Strictly 150 guests, live acoustic music, unlimited gourmet food and premium spirits until 2:00 AM. Pre-booking only." />
+  <meta name="theme-color" content="#08080a" />
+  <meta property="og:title" content="An Exclusive 31st December Rooftop Experience" />
+  <meta property="og:description" content="Strictly limited to 150 curated guests. Live acoustic music, unlimited gourmet food, premium spirits. Pre-booking only." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       MODERN LUNCH HOME PANVEL — NEW YEAR'S EVE ROOFTOP
+       Single-file landing page. No prices appear anywhere.
+       Manager WhatsApp number: see WHATSAPP_NUMBER in the script.
+       ============================================================ */
+
+    /* ---------- Tokens ---------- */
+    :root {
+      --ink: #08080a;
+      --obsidian: #0b0b0e;
+      --charcoal: #121216;
+      --champagne: #f3ead8;
+      --bone: #edeae3;
+      --muted: #98938a;
+      --muted-dim: #6f6b64;
+      --gold: #c9a227;
+      --gold-soft: #e4c77e;
+      --gold-bright: #f0d79b;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-gold: rgba(201, 162, 39, 0.24);
+      --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --shell: 1180px;
+    }
+
+    /* ---------- Reset / base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 600px at 82% -8%, rgba(201, 162, 39, 0.09), transparent 62%),
+        radial-gradient(900px 520px at -10% 28%, rgba(201, 162, 39, 0.045), transparent 60%),
+        var(--ink);
+      color: var(--bone);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    ::selection { background: rgba(201, 162, 39, 0.32); color: #fff; }
+    :focus-visible { outline: 2px solid rgba(201, 162, 39, 0.75); outline-offset: 3px; }
+
+    .shell {
+      width: 100%;
+      max-width: var(--shell);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 48px);
+    }
+
+    .skip {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #171207;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transform: translateY(-160%);
+      transition: transform 0.25s var(--ease);
+    }
+    .skip:focus { transform: translateY(0); }
+
+    /* Film grain */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- Type / shared blocks ---------- */
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.4;
+    }
+    .kicker::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      flex: none;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .kicker .num {
+      color: var(--muted-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .kicker.justify { justify-content: center; }
+
+    .section {
+      position: relative;
+      padding-block: clamp(74px, 9vw, 126px);
+      scroll-margin-top: 84px;
+    }
+
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px 64px;
+      align-items: end;
+      margin-bottom: clamp(34px, 5vw, 58px);
+    }
+    .sec-head .kicker { grid-column: 1 / -1; margin-bottom: 8px; }
+    .sec-head h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.012em;
+      color: var(--champagne);
+    }
+    .sec-head h2 em,
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(100deg, #f7ebc9 0%, var(--gold-soft) 45%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold-soft);
+    }
+    .sec-head .sec-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.78;
+      max-width: 44ch;
+      margin-bottom: 8px;
+    }
+    .sec-head.center {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      max-width: 760px;
+      margin-inline: auto;
+      gap: 16px;
+    }
+    .sec-head.center .sec-sub { max-width: 58ch; margin-bottom: 0; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 15px 28px;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+        background-color 0.35s, border-color 0.35s, color 0.35s, filter 0.35s;
+    }
+    .btn-gold {
+      color: #171207;
+      background: linear-gradient(118deg, #ecd49b 0%, var(--gold) 52%, #b08d1e 100%);
+      box-shadow: 0 14px 34px -16px rgba(201, 162, 39, 0.75);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 20px 44px -16px rgba(201, 162, 39, 0.8);
+    }
+    .btn-line {
+      color: var(--champagne);
+      border-color: rgba(243, 234, 216, 0.22);
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(8px);
+    }
+    .btn-line:hover {
+      border-color: rgba(201, 162, 39, 0.55);
+      background: rgba(201, 162, 39, 0.08);
+      transform: translateY(-2px);
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    /* ---------- Header ---------- */
+    .site-head {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 80;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    }
+    .site-head.scrolled {
+      background: rgba(8, 8, 10, 0.8);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(18px) saturate(1.2);
+    }
+    .head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 78px;
+    }
+    .brand { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1.15; }
+    .brand-main {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      color: var(--champagne);
+    }
+    .brand-sub {
+      font-size: 0.53rem;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-left: 0.25em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav-links a {
+      position: relative;
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(237, 234, 227, 0.62);
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .nav-links a:hover { color: var(--champagne); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .btn-sm { padding: 11px 19px; font-size: 0.6rem; letter-spacing: 0.14em; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 100svh;
+      padding: 138px 0 96px;
+      overflow: hidden;
+    }
+    .hero-media { position: absolute; inset: 0; z-index: -2; }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      opacity: 0.6;
+      filter: saturate(0.9) contrast(1.02);
+      animation: heroDrift 26s var(--ease) both;
+    }
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(8, 8, 10, 0.94) 0%, rgba(8, 8, 10, 0.38) 32%, rgba(8, 8, 10, 0.72) 72%, var(--ink) 100%),
+        radial-gradient(62% 58% at 50% 46%, rgba(201, 162, 39, 0.16), transparent 72%);
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1.07); }
+      to { transform: scale(1); }
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 18px;
+      border: 1px solid rgba(201, 162, 39, 0.32);
+      border-radius: 999px;
+      background: rgba(10, 10, 12, 0.46);
+      backdrop-filter: blur(12px);
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      line-height: 1.3;
+    }
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55);
+      animation: pulse 2.6s infinite;
+    }
+    .badge .sep { color: rgba(243, 234, 216, 0.3); }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(201, 162, 39, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+    }
+    .hero h1 {
+      margin-top: clamp(24px, 3.4vw, 38px);
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.3rem, 7vw, 5.3rem);
+      line-height: 1.02;
+      letter-spacing: -0.018em;
+      color: var(--champagne);
+      text-wrap: balance;
+    }
+    .hero .lede {
+      margin-top: clamp(20px, 2.6vw, 28px);
+      max-width: 60ch;
+      font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: clamp(28px, 3.6vw, 40px);
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 820px;
+      margin-top: clamp(38px, 5vw, 58px);
+      padding: 14px 0;
+      border-block: 1px solid var(--line);
+    }
+    .hero-meta li {
+      padding: 2px 26px;
+      border-left: 1px solid var(--line);
+      text-align: left;
+    }
+    .hero-meta li:first-child { border-left: 0; padding-left: 0; }
+    .hero-meta li:last-child { padding-right: 0; }
+    .hero-meta span {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-dim);
+    }
+    .hero-meta strong {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      color: var(--bone);
+    }
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      width: 1px;
+      height: 46px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(-50%);
+    }
+    .scroll-cue::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, var(--gold));
+      animation: cueDrop 2.6s var(--ease) infinite;
+    }
+    @keyframes cueDrop {
+      0% { transform: translateY(-100%); }
+      60%, 100% { transform: translateY(100%); }
+    }
+
+    /* ---------- Experience ---------- */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .exp-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 28px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      background: linear-gradient(158deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 62%);
+      backdrop-filter: blur(12px);
+      transition: transform 0.45s var(--ease), border-color 0.45s, background-color 0.45s;
+    }
+    .exp-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.8), transparent);
+      transform: scaleX(0);
+      transition: transform 0.6s var(--ease);
+    }
+    .exp-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 162, 39, 0.3);
+    }
+    .exp-card:hover::after { transform: scaleX(1); }
+    .exp-num {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(201, 162, 39, 0.4);
+    }
+    .exp-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(201, 162, 39, 0.26);
+      border-radius: 50%;
+      background: rgba(201, 162, 39, 0.07);
+      color: var(--gold-soft);
+      margin-bottom: 20px;
+    }
+    .exp-icon svg { width: 21px; height: 21px; }
+    .exp-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      letter-spacing: 0.005em;
+      color: var(--champagne);
+      margin-bottom: 9px;
+      padding-right: 20px;
+    }
+    .exp-card p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ---------- Printed menu gallery ---------- */
+    .menu-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      display: flex;
+      border: 1px solid rgba(201, 162, 39, 0.16);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+      overflow: hidden;
+      transition: transform 0.5s var(--ease), border-color 0.5s, box-shadow 0.5s;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201, 162, 39, 0.36);
+      box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.95);
+    }
+    .menu-card-open {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 12px 12px 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: zoom-in;
+    }
+    .menu-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: clamp(230px, 24vw, 320px);
+      padding: 14px;
+      border-radius: 10px;
+      background: radial-gradient(120% 90% at 50% 0%, #f8f2e5 0%, #e8dfcb 100%);
+      overflow: hidden;
+    }
+    .menu-frame img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 0 12px 26px -12px rgba(40, 29, 12, 0.55);
+      transition: transform 0.9s var(--ease);
+    }
+    .menu-card:hover .menu-frame img { transform: scale(1.02); }
+    .menu-cap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 15px 4px 17px;
+    }
+    .menu-cap-num {
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--gold-soft);
+    }
+    .menu-cap-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      line-height: 1.25;
+      color: #f4eee2;
+    }
+    .menu-cap-view {
+      margin-left: auto;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.42);
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-dim);
+      white-space: nowrap;
+    }
+    .menu-card:hover .menu-cap-view { color: var(--gold-soft); }
+
+    /* ---------- Menu lightbox ---------- */
+    .lightbox {
+      max-width: min(92vw, 880px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      border-radius: 16px;
+      background: #0d0d10;
+      color: var(--champagne);
+      box-shadow: 0 40px 90px -30px #000;
+      overflow: visible;
+    }
+    .lightbox::backdrop {
+      background: rgba(4, 4, 6, 0.88);
+      backdrop-filter: blur(6px);
+    }
+    .lb-inner { position: relative; padding: 14px 14px 12px; }
+    .lightbox img {
+      display: block;
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #efe7d6;
+    }
+    .lightbox p {
+      margin-top: 12px;
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+    .lb-btn {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 50%;
+      background: rgba(10, 10, 12, 0.78);
+      color: var(--champagne);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .lb-btn:hover { background: rgba(201, 162, 39, 0.92); color: #14110a; }
+    .lb-close { top: 24px; right: 24px; }
+    .lb-prev { left: 24px; top: 45%; }
+    .lb-next { right: 24px; top: 45%; }
+
+    /* ---------- Menu ---------- */
+    .menu-block { margin-top: clamp(56px, 7vw, 88px); }
+    .menu-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-title-row h3 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      color: var(--champagne);
+    }
+    .menu-title-row span {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-dim);
+      white-space: nowrap;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tab {
+      appearance: none;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+    }
+    .tab:hover {
+      color: var(--champagne);
+      border-color: rgba(201, 162, 39, 0.42);
+      background: rgba(201, 162, 39, 0.05);
+    }
+    .tab[aria-selected="true"] {
+      color: #171207;
+      border-color: transparent;
+      font-weight: 600;
+      background: linear-gradient(118deg, #ecd49b 0%, var(--gold) 60%, #bb9624 100%);
+      box-shadow: 0 10px 26px -14px rgba(201, 162, 39, 0.8);
+    }
+    .menu-panel {
+      padding: clamp(22px, 3.4vw, 40px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 65%);
+      backdrop-filter: blur(14px);
+      min-height: 250px;
+    }
+    .js .menu-panel { display: none; }
+    .js .menu-panel.is-active { display: block; animation: panelIn 0.5s var(--ease) both; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+    }
+    .panel-head h4 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      letter-spacing: 0.01em;
+      color: var(--champagne);
+    }
+    .panel-tag {
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .dish-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(26px, 4.5vw, 64px);
+    }
+    .dish-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--bone);
+    }
+    .dish-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: none;
+      background: var(--gold);
+      opacity: 0.75;
+      transform: rotate(45deg);
+    }
+    .bar-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    }
+    .bar-cat {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      flex: none;
+    }
+    .bar-brands {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      letter-spacing: 0.01em;
+      color: var(--champagne);
+      text-align: right;
+    }
+    .panel-note {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--muted-dim);
+    }
+    .menu-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      color: var(--muted-dim);
+    }
+
+    /* ---------- Privilege banner ---------- */
+    .privilege {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 4.4vw, 54px);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 22px;
+      background:
+        radial-gradient(90% 140% at 92% 0%, rgba(201, 162, 39, 0.16), transparent 58%),
+        linear-gradient(135deg, rgba(201, 162, 39, 0.11), rgba(255, 255, 255, 0.022) 46%, rgba(201, 162, 39, 0.055));
+      box-shadow: 0 40px 120px -60px rgba(201, 162, 39, 0.4);
+    }
+    .privilege::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 215, 155, 0.7), transparent);
+    }
+    .priv-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(26px, 4vw, 56px);
+    }
+    .priv-col + .priv-col {
+      padding-left: clamp(26px, 4vw, 56px);
+      border-left: 1px solid rgba(201, 162, 39, 0.22);
+    }
+    .p-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+    .priv-value {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(3.2rem, 7vw, 5.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--gold-bright);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: 16px;
+    }
+    .priv-value .cur { font-size: 0.5em; opacity: 0.85; }
+    .priv-value em {
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: 999px;
+      padding: 5px 10px;
+      transform: translateY(-0.6em);
+    }
+    .priv-value.plus {
+      font-size: clamp(2.6rem, 5.4vw, 4rem);
+      color: var(--bone);
+    }
+    .priv-value.plus .sign { font-size: 0.62em; color: var(--muted); }
+    .priv-value.plus em { border-color: rgba(255, 255, 255, 0.16); color: var(--muted); }
+    .priv-copy {
+      max-width: 40ch;
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .priv-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px 26px;
+      margin-top: clamp(28px, 3.6vw, 42px);
+      padding-top: clamp(22px, 3vw, 30px);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .priv-foot p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: rgba(243, 234, 216, 0.82);
+    }
+
+    /* ---------- Booking form ---------- */
+    .book-card {
+      position: relative;
+      max-width: 820px;
+      margin-inline: auto;
+      padding: clamp(24px, 3.6vw, 46px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.014) 62%);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 50px 140px -60px rgba(0, 0, 0, 0.95);
+    }
+    .book-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.75), transparent);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 18px;
+    }
+    .field { min-width: 0; }
+    fieldset.field {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .field label,
+    .field legend {
+      display: block;
+      padding: 0;
+      margin-bottom: 9px;
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .field label .req,
+    .field legend .req { color: var(--gold); }
+    .field input[type="text"],
+    .field input[type="tel"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.028);
+      color: var(--bone);
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.4;
+      transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+    }
+    .field input::placeholder { color: #5f5b54; opacity: 1; }
+    .field input:hover { border-color: rgba(255, 255, 255, 0.2); }
+    .field input:focus {
+      outline: none;
+      border-color: rgba(201, 162, 39, 0.65);
+      background: rgba(201, 162, 39, 0.045);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+    }
+    .field input[aria-invalid="true"] { border-color: rgba(222, 143, 122, 0.7); }
+    .pills { display: flex; gap: 8px; }
+    .pill { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
+    .pill input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .pill span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--muted);
+      text-align: center;
+      transition: border-color 0.25s, background-color 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+    .pill span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: 0.55;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s, opacity 0.25s;
+    }
+    .pill:hover span {
+      color: var(--champagne);
+      border-color: rgba(201, 162, 39, 0.4);
+    }
+    .pill input:checked + span {
+      color: var(--champagne);
+      border-color: rgba(201, 162, 39, 0.62);
+      background: rgba(201, 162, 39, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.16);
+    }
+    .pill input:checked + span::before {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 0 10px rgba(201, 162, 39, 0.65);
+    }
+    .pill input:focus-visible + span {
+      outline: 2px solid rgba(201, 162, 39, 0.7);
+      outline-offset: 2px;
+    }
+    .pills[aria-invalid="true"] .pill span { border-color: rgba(222, 143, 122, 0.55); }
+    .err {
+      margin-top: 7px;
+      font-size: 0.71rem;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      color: #e09a84;
+    }
+    .form-submit {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 17px 24px;
+      border: 0;
+      font-size: 0.7rem;
+    }
+    .submit-btn svg { width: 17px; height: 17px; }
+    .sales-note {
+      text-align: center;
+      font-size: 0.71rem;
+      line-height: 1.65;
+      color: var(--muted-dim);
+    }
+    .form-fallback {
+      text-align: center;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: var(--gold-soft);
+      padding: 11px 14px;
+      border: 1px dashed rgba(201, 162, 39, 0.32);
+      border-radius: 10px;
+      background: rgba(201, 162, 39, 0.05);
+    }
+    .form-fallback a {
+      color: var(--champagne);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-foot {
+      border-top: 1px solid var(--line);
+      padding: clamp(46px, 6vw, 68px) 0 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.016), transparent 70%);
+    }
+    .foot-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      gap: 34px;
+      align-items: start;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .foot-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .foot-brand .name {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--champagne);
+      line-height: 1.2;
+    }
+    .foot-brand .place {
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .foot-tag {
+      max-width: 30ch;
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .foot-detail p {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--bone);
+    }
+    .foot-detail span {
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-dim);
+    }
+    .foot-note {
+      font-size: 0.78rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted-dim);
+    }
+    .foot-note strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .foot-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding-top: 22px;
+      font-size: 0.66rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--muted-dim);
+    }
+
+    /* ---------- Reveal ---------- */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .exp-card:nth-child(2), .menu-card:nth-child(2) { --d: 0.06s; }
+    .exp-card:nth-child(3), .menu-card:nth-child(3) { --d: 0.12s; }
+    .exp-card:nth-child(4) { --d: 0.18s; }
+    .exp-card:nth-child(5) { --d: 0.24s; }
+    .exp-card:nth-child(6) { --d: 0.3s; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .sec-head {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .sec-head .sec-sub { max-width: 60ch; }
+      .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .menu-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .menu-card:last-child { grid-column: 1 / -1; }
+      .priv-grid { grid-template-columns: 1fr; gap: 30px; }
+      .priv-col + .priv-col {
+        padding-left: 0;
+        padding-top: 28px;
+        border-left: 0;
+        border-top: 1px solid rgba(201, 162, 39, 0.22);
+      }
+      .foot-top { grid-template-columns: 1fr 1fr; }
+      .foot-note { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .head-inner { height: 70px; }
+      .hero { padding-top: 118px; }
+      .scroll-cue { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .hero { min-height: auto; padding-bottom: 72px; }
+      .hero-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 440px;
+        padding: 0;
+        border-block: 0;
+      }
+      .hero-meta li {
+        padding: 13px 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .hero-meta li:nth-child(even) {
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+      .hero-meta li:first-child { padding-left: 0; }
+      .hero-meta li:last-child { padding-right: 0; }
+      .dish-list { grid-template-columns: 1fr; }
+      .dish-list li { padding: 12px 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .book-card { border-radius: 18px; }
+      .exp-card { padding: 26px 22px; }
+      .menu-title-row { flex-direction: column; gap: 6px; align-items: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { scroll-snap-align: start; }
+    }
+
+    @media (max-width: 640px) {
+      .exp-grid { grid-template-columns: 1fr; }
+      .menu-gallery { grid-template-columns: 1fr; gap: 12px; }
+      .menu-card:last-child { grid-column: auto; }
+      .menu-frame { height: clamp(220px, 62vw, 330px); }
+      .lb-prev { left: 18px; top: 42%; }
+      .lb-next { right: 18px; top: 42%; }
+      .brand-main { font-size: 1.06rem; }
+      .brand-sub { font-size: 0.5rem; letter-spacing: 0.36em; }
+      .btn-sm { padding: 10px 15px; font-size: 0.56rem; }
+      .priv-value { font-size: clamp(2.9rem, 13vw, 4rem); }
+      .priv-value.plus { font-size: clamp(2.4rem, 10vw, 3.2rem); }
+      .priv-foot { flex-direction: column; align-items: stretch; }
+      .priv-foot .btn { width: 100%; }
+      .bar-list li { flex-direction: column; gap: 4px; }
+      .bar-brands { text-align: left; }
+      .foot-top { grid-template-columns: 1fr; gap: 28px; }
+      .foot-note { grid-column: auto; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .badge {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        padding: 8px 13px;
+        gap: 8px;
+      }
+      .hero-actions .btn { width: 100%; }
+      .pills { flex-direction: column; }
+      .submit-btn { font-size: 0.62rem; letter-spacing: 0.1em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+      .hero-media img { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    MODERN LUNCH HOME PANVEL — NEW YEAR'S EVE ROOFTOP
+    Before going live:
+    1. Set the manager's WhatsApp number in WHATSAPP_NUMBER at the bottom of this file
+       (country code 91 + 10-digit number, no "+" and no spaces).
+    2. The menu gallery shows the printed menu photographs in assets/menu-*.jpg.
+       Replace those files (same names) to update the gallery.
+    3. No ticket prices or per-item rates appear on this page, by design.
+  -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="shell head-inner">
+      <a class="brand" href="#top" aria-label="Modern Lunch Home Panvel — back to top">
+        <span class="brand-main">Modern Lunch Home</span>
+        <span class="brand-sub">Panvel</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#experience">The Experience</a>
+        <a href="#menu">The Menu</a>
+        <a href="#privilege">Pre-Booking</a>
+      </nav>
+      <a class="btn btn-line btn-sm" href="#booking">Request Invite</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-rooftop.jpg" alt="" width="1568" height="672" fetchpriority="high" />
+      </div>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="shell">
+        <div class="hero-inner">
+          <span class="badge">
+            <span class="dot" aria-hidden="true"></span>
+            Only 150 Spots Available <span class="sep" aria-hidden="true">|</span> Pre-Book Only
+          </span>
+
+          <h1>An Exclusive <em>31st December</em> Rooftop Experience.</h1>
+
+          <p class="lede">
+            Strictly limited to 150 curated guests. No DJ, no loud chaos—just soulful live music,
+            unlimited gourmet food, and premium spirits under the stars until 2:00 AM.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#booking">Request Pre-Booking</a>
+            <a class="btn btn-line" href="#menu">Explore the Menu</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Event at a glance">
+            <li><span>Date</span><strong>31 December</strong></li>
+            <li><span>Until</span><strong>2:00 AM</strong></li>
+            <li><span>Setting</span><strong>Rooftop, Panvel</strong></li>
+            <li><span>Guest list</span><strong>150 maximum</strong></li>
+          </ul>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker"><span class="num">01</span> The Experience</p>
+          <h2>Nothing loud.<br /><em>Everything right.</em></h2>
+          <p class="sec-sub">
+            No crush at the bar, no fight for a table. Just a well-set rooftop, a proper plate,
+            and music you can actually talk over.
+          </p>
+        </div>
+
+        <div class="exp-grid">
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">01</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v11" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="14" r="2.5" /></svg>
+            </span>
+            <h3>Live Acoustic &amp; Soulful Music</h3>
+            <p>Unplugged sets through the night—guitar, voice, and restraint. Strictly no DJ.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">02</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1.4a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V19" /><circle cx="9" cy="7" r="3" /><path d="M22 19v-1.4a4 4 0 0 0-3-3.8" /><path d="M16.5 4.3a3 3 0 0 1 0 5.4" /></svg>
+            </span>
+            <h3>Curated Crowd (150 Guests Max)</h3>
+            <p>A verified guest list capped at 150. Decent company, generous space, zero overcrowding.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">03</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z" /><path d="M12 13v7" /><path d="M8 20h8" /></svg>
+            </span>
+            <h3>Unlimited Feast &amp; Premium Spirits</h3>
+            <p>A lavish spread of unlimited Veg and Non-Veg delicacies, paired with premium drinks.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">04</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.4 8.4 0 1 1 9.8 3.6a6.6 6.6 0 0 0 10.6 10.6Z" /><path d="M17 3v2M21 7h-2" /></svg>
+            </span>
+            <h3>Rooftop Ambience</h3>
+            <p>Open-air, candlelit, and unhurried. The rooftop stays open until 2:00 AM.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">05</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2.2-5.5A1.5 1.5 0 0 1 6.6 6.5h10.8a1.5 1.5 0 0 1 1.4 .9L21 13v5.5h-3V17H6v1.5H3z" /><path d="M3 13h18" /><circle cx="7.5" cy="15" r=".9" /><circle cx="16.5" cy="15" r=".9" /></svg>
+            </span>
+            <h3>Hassle-Free Valet Parking</h3>
+            <p>Pull up, hand over the keys. Complimentary valet at the entrance, all evening.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-num" aria-hidden="true">06</span>
+            <span class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+            </span>
+            <h3>Strict Pre-Booking Policy</h3>
+            <p>Entry by prior approval only. Your name on the list, confirmed by our manager—no walk-in chaos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOD + MENU ================= -->
+    <section class="section" id="menu">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker"><span class="num">02</span> The Table</p>
+          <h2>A feast that keeps<br /><em>its promises.</em></h2>
+          <p class="sec-sub">
+            One unlimited evening, from the first soup to the last spoon of halwa. Every counter is
+            open, and nothing is portioned out.
+          </p>
+        </div>
+
+        <div class="menu-title-row reveal">
+          <h3>The Printed Menu</h3>
+          <span>Tap any page to enlarge</span>
+        </div>
+
+        <div class="menu-gallery reveal" aria-label="Photographs of the printed menu">
+          <div class="menu-card">
+            <button class="menu-card-open" type="button" data-caption="Drinks &amp; bar brands">
+              <span class="menu-frame">
+                <img src="assets/menu-drinks.jpg" alt="Printed drinks page listing pint beer, whisky, rum, vodka, brandy, wine and breezers" width="743" height="428" loading="lazy" decoding="async" />
+              </span>
+              <span class="menu-cap">
+                <span class="menu-cap-num">01</span>
+                <span class="menu-cap-name">Drinks &amp; Bar</span>
+                <span class="menu-cap-view">View</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <button class="menu-card-open" type="button" data-caption="Breads, sides &amp; desserts">
+              <span class="menu-frame">
+                <img src="assets/menu-breads-desserts.jpg" alt="Printed menu page with breads, rice and noodles, sides and salads, and desserts" width="752" height="698" loading="lazy" decoding="async" />
+              </span>
+              <span class="menu-cap">
+                <span class="menu-cap-num">02</span>
+                <span class="menu-cap-name">Breads, Sides &amp; Desserts</span>
+                <span class="menu-cap-view">View</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <button class="menu-card-open" type="button" data-caption="Event menu &mdash; welcome drinks to mains">
+              <span class="menu-frame">
+                <img src="assets/menu-event-menu.jpg" alt="Printed event menu covering welcome drinks, soups, veg and non-veg starters, and main courses" width="772" height="1006" loading="lazy" decoding="async" />
+              </span>
+              <span class="menu-cap">
+                <span class="menu-cap-num">03</span>
+                <span class="menu-cap-name">The Event Menu</span>
+                <span class="menu-cap-view">View</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <dialog class="lightbox" id="menuLightbox" aria-label="Enlarged menu page">
+          <div class="lb-inner">
+            <img id="lbImage" src="assets/menu-drinks.jpg" alt="" width="743" height="428" />
+            <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close the enlarged menu">&#10005;</button>
+            <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous menu page">&#8249;</button>
+            <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next menu page">&#8250;</button>
+            <p id="lbCaption">Drinks &amp; bar brands</p>
+          </div>
+        </dialog>
+
+        <div class="menu-block">
+          <div class="menu-title-row reveal">
+            <h3>The Complete Menu</h3>
+            <span>Unlimited · 31 December</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab" id="tab-welcome" role="tab" aria-selected="true" aria-controls="panel-welcome" tabindex="0" type="button">Welcome Drinks</button>
+            <button class="tab" id="tab-soups" role="tab" aria-selected="false" aria-controls="panel-soups" tabindex="-1" type="button">Soups</button>
+            <button class="tab" id="tab-veg-starters" role="tab" aria-selected="false" aria-controls="panel-veg-starters" tabindex="-1" type="button">Veg Starters</button>
+            <button class="tab" id="tab-nonveg-starters" role="tab" aria-selected="false" aria-controls="panel-nonveg-starters" tabindex="-1" type="button">Non-Veg Starters</button>
+            <button class="tab" id="tab-veg-mains" role="tab" aria-selected="false" aria-controls="panel-veg-mains" tabindex="-1" type="button">Veg Mains</button>
+            <button class="tab" id="tab-nonveg-mains" role="tab" aria-selected="false" aria-controls="panel-nonveg-mains" tabindex="-1" type="button">Non-Veg Mains</button>
+            <button class="tab" id="tab-breads" role="tab" aria-selected="false" aria-controls="panel-breads" tabindex="-1" type="button">Breads &amp; Rice</button>
+            <button class="tab" id="tab-sides" role="tab" aria-selected="false" aria-controls="panel-sides" tabindex="-1" type="button">Sides &amp; Salads</button>
+            <button class="tab" id="tab-desserts" role="tab" aria-selected="false" aria-controls="panel-desserts" tabindex="-1" type="button">Desserts</button>
+            <button class="tab" id="tab-bar" role="tab" aria-selected="false" aria-controls="panel-bar" tabindex="-1" type="button">Premium Bar</button>
+          </div>
+
+          <div class="menu-panel is-active" id="panel-welcome" role="tabpanel" aria-labelledby="tab-welcome" tabindex="0">
+            <div class="panel-head">
+              <h4>Welcome Drinks</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Soft Drinks</li>
+              <li>Mocktails</li>
+            </ul>
+            <p class="panel-note">Chilled and unlimited, from the first hour to the last.</p>
+          </div>
+
+          <div class="menu-panel" id="panel-soups" role="tabpanel" aria-labelledby="tab-soups" tabindex="0">
+            <div class="panel-head">
+              <h4>Soups</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Lemon Coriander Soup</li>
+              <li>Chicken Burnt Garlic Soup</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-veg-starters" role="tabpanel" aria-labelledby="tab-veg-starters" tabindex="0">
+            <div class="panel-head">
+              <h4>Veg Starters</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Hara Bhara Kabab</li>
+              <li>Mini Potato Vada</li>
+              <li>Mushroom Stuffed Koliwada</li>
+              <li>Veg Crispy</li>
+              <li>Paneer Chilli</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-nonveg-starters" role="tabpanel" aria-labelledby="tab-nonveg-starters" tabindex="0">
+            <div class="panel-head">
+              <h4>Non-Veg Starters</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Fish Koliwada (Rawas)</li>
+              <li>Chicken Kalimiri Kabab</li>
+              <li>Chicken Tandoori</li>
+              <li>Prawns Tawa</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-veg-mains" role="tabpanel" aria-labelledby="tab-veg-mains" tabindex="0">
+            <div class="panel-head">
+              <h4>Veg Main Course</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Paneer Handi</li>
+              <li>Veg Deewani Handi</li>
+              <li>Dal Tadka</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-nonveg-mains" role="tabpanel" aria-labelledby="tab-nonveg-mains" tabindex="0">
+            <div class="panel-head">
+              <h4>Non-Veg Main Course</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Mutton Roganjosh</li>
+              <li>Chicken Handi</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-breads" role="tabpanel" aria-labelledby="tab-breads" tabindex="0">
+            <div class="panel-head">
+              <h4>Breads, Rice &amp; Noodles</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Roti / Naan / Paratha</li>
+              <li>Jeera Rice</li>
+              <li>Biryani Rice</li>
+              <li>Schezwan Noodles</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-sides" role="tabpanel" aria-labelledby="tab-sides" tabindex="0">
+            <div class="panel-head">
+              <h4>Sides &amp; Salads</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Papad / Chatni / Achaar</li>
+              <li>Green Salad</li>
+              <li>Russian Salad</li>
+              <li>Boiled Peanut Chaat</li>
+              <li>Boondi Raita</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-desserts" role="tabpanel" aria-labelledby="tab-desserts" tabindex="0">
+            <div class="panel-head">
+              <h4>Desserts</h4>
+              <span class="panel-tag">Unlimited</span>
+            </div>
+            <ul class="dish-list">
+              <li>Ice Cream</li>
+              <li>Gajar Halwa</li>
+              <li>Caramel Custard</li>
+              <li>Fresh Cut Fruit</li>
+            </ul>
+          </div>
+
+          <div class="menu-panel" id="panel-bar" role="tabpanel" aria-labelledby="tab-bar" tabindex="0">
+            <div class="panel-head">
+              <h4>Premium Bar Selection</h4>
+              <span class="panel-tag">Drinks package</span>
+            </div>
+            <ul class="bar-list">
+              <li><span class="bar-cat">Pint Beer</span><span class="bar-brands">Budweiser / Kingfisher</span></li>
+              <li><span class="bar-cat">Whisky</span><span class="bar-brands">Blenders Pride / Antiquity Blue</span></li>
+              <li><span class="bar-cat">Rum</span><span class="bar-brands">Bacardi / Old Monk</span></li>
+              <li><span class="bar-cat">Vodka</span><span class="bar-brands">Smirnoff / Magic Moment</span></li>
+              <li><span class="bar-cat">Brandy</span><span class="bar-brands">Honey Bee</span></li>
+              <li><span class="bar-cat">Wine</span><span class="bar-brands">Red / White</span></li>
+              <li><span class="bar-cat">Breezer</span><span class="bar-brands">Bacardi Breezer (2 Types)</span></li>
+            </ul>
+            <p class="panel-note">Available with the drinks package. Service is subject to house policy and valid ID.</p>
+          </div>
+
+          <p class="menu-note">
+            Every counter is unlimited. The premium bar selection is available with the drinks
+            package only. Please inform our team of any allergies when the manager calls.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVILEGE ================= -->
+    <section class="section" id="privilege">
+      <div class="shell">
+        <div class="privilege reveal">
+          <div class="priv-grid">
+            <div class="priv-col">
+              <p class="kicker"><span class="num">03</span> Pre-Booking Privilege</p>
+              <p class="priv-value"><span class="cur">₹</span>1,000<em>Off</em></p>
+              <p class="priv-copy">
+                Confirm your place early and take ₹1,000 off your evening. One request, one call
+                from the manager, and your table is held.
+              </p>
+            </div>
+            <div class="priv-col">
+              <p class="p-label">Late Booking Policy</p>
+              <p class="priv-value plus"><span class="sign">+</span>₹1,000<em>Surcharge</em></p>
+              <p class="priv-copy">
+                Late bookings carry an additional ₹1,000 surcharge. No exceptions—and no walk-ins
+                at the door.
+              </p>
+            </div>
+          </div>
+          <div class="priv-foot">
+            <p>150 guests. One rooftop. Pre-booking is the only way in.</p>
+            <a class="btn btn-gold" href="#booking">Request Pre-Booking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING ================= -->
+    <section class="section" id="booking">
+      <div class="shell">
+        <div class="sec-head center reveal">
+          <p class="kicker justify"><span class="num">04</span> Request an Invite</p>
+          <h2>Reserve your place<br /><em>on the rooftop.</em></h2>
+          <p class="sec-sub">
+            Submit your details below via WhatsApp. Our manager will review your request, call you
+            personally, and confirm your spot.
+          </p>
+        </div>
+
+        <!-- The manager's WhatsApp number is configured in WHATSAPP_NUMBER in the script at the bottom of this file. -->
+        <form class="book-card reveal" id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="guestName">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="guestName" name="name" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="nameErr" />
+              <p class="err" id="nameErr" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="guestPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <input id="guestPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required aria-describedby="phoneErr" />
+              <p class="err" id="phoneErr" role="alert" hidden></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills" id="foodPills">
+                <label class="pill">
+                  <input type="radio" name="food" value="Veg" />
+                  <span>Veg</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="food" value="Non-Veg" />
+                  <span>Non-Veg</span>
+                </label>
+              </div>
+              <p class="err" id="foodErr" role="alert" hidden></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Beverage Preference <span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills" id="drinkPills">
+                <label class="pill">
+                  <input type="radio" name="beverage" value="With Drinks" />
+                  <span>With Drinks</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="beverage" value="Without Drinks" />
+                  <span>Without Drinks</span>
+                </label>
+              </div>
+              <p class="err" id="drinkErr" role="alert" hidden></p>
+            </fieldset>
+
+            <div class="form-submit">
+              <button class="btn btn-gold submit-btn" type="submit">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.03s.87 2.35 1 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" /></svg>
+                Send Pre-Booking on WhatsApp
+              </button>
+              <p class="sales-note">
+                No payment is collected on this page. Your request goes directly to our manager,
+                and entry stays subject to confirmation.
+              </p>
+              <p class="form-fallback" id="formFallback" hidden></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-top">
+        <div>
+          <p class="foot-brand">
+            <span class="name">Modern Lunch Home</span>
+            <span class="place">Panvel</span>
+          </p>
+          <p class="foot-tag">A refined New Year’s Eve on the rooftop. Good food, good company, no noise.</p>
+        </div>
+
+        <div class="foot-detail">
+          <p><span>Date</span>31st December · until 2:00 AM</p>
+          <p><span>Venue</span>Rooftop, Modern Lunch Home, Panvel</p>
+        </div>
+
+        <p class="foot-note">
+          <strong>Admission</strong>
+          Entry is strictly subject to manager confirmation. A pre-booking request is not a confirmed
+          spot until our manager calls and approves it. Strictly 150 guests; no walk-ins.
+        </p>
+      </div>
+
+      <div class="foot-bottom">
+        <p>© <span id="year">2026</span> Modern Lunch Home Panvel</p>
+        <p>31 December · Rooftop · 150 guests only</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         WHATSAPP BOOKING NUMBER
+         Replace "919876543210" with the manager's actual WhatsApp
+         number: country code 91 followed by the 10-digit mobile
+         number. No "+", no spaces, no dashes.
+         Example: const WHATSAPP_NUMBER = "919812345678";
+         ============================================================ */
+      var WHATSAPP_NUMBER = "919876543210";
+
+      /* ---------- Header elevation ---------- */
+      var head = document.getElementById('siteHead');
+      function syncHead() {
+        head.classList.toggle('scrolled', window.scrollY > 20);
+      }
+      syncHead();
+      window.addEventListener('scroll', syncHead, { passive: true });
+
+      /* ---------- Scroll reveal ---------- */
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* ---------- Menu tabs ---------- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+      var tabList = document.querySelector('.tabs');
+
+      function activateTab(nextTab, moveFocus) {
+        tabs.forEach(function (tab) {
+          var selected = tab === nextTab;
+          var panel = document.getElementById(tab.getAttribute('aria-controls'));
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.tabIndex = selected ? 0 : -1;
+          if (panel) {
+            panel.classList.toggle('is-active', selected);
+            panel.setAttribute('aria-hidden', selected ? 'false' : 'true');
+          }
+        });
+
+        if (moveFocus) {
+          nextTab.focus();
+        }
+
+        // Keep the active tab visible in the horizontally scrolling mobile bar.
+        if (tabList && tabList.scrollWidth > tabList.clientWidth) {
+          var left = nextTab.offsetLeft;
+          var right = left + nextTab.offsetWidth;
+          if (left < tabList.scrollLeft || right > tabList.scrollLeft + tabList.clientWidth) {
+            tabList.scrollTo({ left: Math.max(0, left - 16), behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activateTab(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+          var target = null;
+          if (event.key === 'ArrowRight') target = tabs[(index + 1) % tabs.length];
+          else if (event.key === 'ArrowLeft') target = tabs[(index - 1 + tabs.length) % tabs.length];
+          else if (event.key === 'Home') target = tabs[0];
+          else if (event.key === 'End') target = tabs[tabs.length - 1];
+
+          if (target) {
+            event.preventDefault();
+            activateTab(target, true);
+          }
+        });
+      });
+
+      // Hide inactive panels from assistive tech without breaking the no-JS view.
+      panels.forEach(function (panel) {
+        panel.setAttribute('aria-hidden', panel.classList.contains('is-active') ? 'false' : 'true');
+      });
+
+      /* ---------- Booking form ---------- */
+      var form = document.getElementById('bookingForm');
+      var nameInput = document.getElementById('guestName');
+      var phoneInput = document.getElementById('guestPhone');
+      var foodPills = document.getElementById('foodPills');
+      var drinkPills = document.getElementById('drinkPills');
+      var nameErr = document.getElementById('nameErr');
+      var phoneErr = document.getElementById('phoneErr');
+      var foodErr = document.getElementById('foodErr');
+      var drinkErr = document.getElementById('drinkErr');
+      var fallback = document.getElementById('formFallback');
+
+      function setError(input, errorEl, message) {
+        errorEl.textContent = message;
+        errorEl.hidden = !message;
+        if (input) {
+          if (message) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function clearError(input, errorEl) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+        if (input) input.removeAttribute('aria-invalid');
+      }
+
+      function digitsOnly(value) {
+        var digits = value.replace(/\D/g, '');
+        if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+        if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+        return digits;
+      }
+
+      nameInput.addEventListener('input', function () { clearError(nameInput, nameErr); });
+      phoneInput.addEventListener('input', function () { clearError(phoneInput, phoneErr); });
+
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="food"]'), function (radio) {
+        radio.addEventListener('change', function () { clearError(foodPills, foodErr); });
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="beverage"]'), function (radio) {
+        radio.addEventListener('change', function () { clearError(drinkPills, drinkErr); });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        fallback.hidden = true;
+
+        var name = nameInput.value.trim();
+        var phone = digitsOnly(phoneInput.value);
+        var food = form.querySelector('input[name="food"]:checked');
+        var beverage = form.querySelector('input[name="beverage"]:checked');
+        var firstInvalid = null;
+
+        clearError(nameInput, nameErr);
+        clearError(phoneInput, phoneErr);
+        clearError(foodPills, foodErr);
+        clearError(drinkPills, drinkErr);
+
+        if (!name) {
+          setError(nameInput, nameErr, 'Please enter your full name.');
+          firstInvalid = firstInvalid || nameInput;
+        } else if (name.length < 2) {
+          setError(nameInput, nameErr, 'Please enter at least 2 characters.');
+          firstInvalid = firstInvalid || nameInput;
+        } else if (/\d/.test(name)) {
+          setError(nameInput, nameErr, 'Please enter your name without numbers.');
+          firstInvalid = firstInvalid || nameInput;
+        }
+
+        if (!phone) {
+          setError(phoneInput, phoneErr, 'Please enter your phone number.');
+          firstInvalid = firstInvalid || phoneInput;
+        } else if (!/^[6-9]\d{9}$/.test(phone)) {
+          setError(phoneInput, phoneErr, 'Enter a valid 10-digit Indian mobile number.');
+          firstInvalid = firstInvalid || phoneInput;
+        }
+
+        if (!food) {
+          setError(foodPills, foodErr, 'Please choose a food preference.');
+          firstInvalid = firstInvalid || foodPills.querySelector('input');
+        }
+
+        if (!beverage) {
+          setError(drinkPills, drinkErr, 'Please choose a beverage preference.');
+          firstInvalid = firstInvalid || drinkPills.querySelector('input');
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus({ preventScroll: true });
+          var block = firstInvalid.closest('.field') || firstInvalid;
+          block.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          return;
+        }
+
+        var message = [
+          '*NEW YEAR’S EVE — PRE-BOOKING REQUEST*',
+          'Modern Lunch Home Panvel · Rooftop',
+          '',
+          '*Name:* ' + name,
+          '*Phone:* ' + phone,
+          '*Food Preference:* ' + food.value,
+          '*Beverage Preference:* ' + beverage.value,
+          '',
+          'Please review my request and confirm my spot. Thank you.'
+        ].join('\n');
+
+        var whatsappUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+
+        // Show a manual link in case the browser blocks the new tab.
+        fallback.textContent = 'WhatsApp is opening in a new tab. ';
+        var manualLink = document.createElement('a');
+        manualLink.href = whatsappUrl;
+        manualLink.target = '_blank';
+        manualLink.rel = 'noopener noreferrer';
+        manualLink.textContent = 'Open the chat manually';
+        fallback.appendChild(manualLink);
+        fallback.appendChild(document.createTextNode(' if it did not.'));
+        fallback.hidden = false;
+
+        // Open in a new tab via an isolated anchor click. window.open returns null
+        // whenever "noopener" is requested, so its return value can't be trusted.
+        var launcher = document.createElement('a');
+        launcher.href = whatsappUrl;
+        launcher.target = '_blank';
+        launcher.rel = 'noopener noreferrer';
+        document.body.appendChild(launcher);
+        launcher.click();
+        launcher.remove();
+      });
+
+      /* ---------- Printed menu lightbox ---------- */
+      var menuButtons = Array.prototype.slice.call(document.querySelectorAll('.menu-card-open'));
+      var lightbox = document.getElementById('menuLightbox');
+      if (menuButtons.length && lightbox && typeof lightbox.showModal === 'function') {
+        var lbImage = document.getElementById('lbImage');
+        var lbCaption = document.getElementById('lbCaption');
+        var lbIndex = 0;
+
+        var showMenuPage = function (index) {
+          lbIndex = (index + menuButtons.length) % menuButtons.length;
+          var button = menuButtons[lbIndex];
+          var img = button.querySelector('img');
+          lbImage.src = img.getAttribute('src');
+          lbImage.alt = img.getAttribute('alt');
+          lbCaption.innerHTML = button.getAttribute('data-caption') || '';
+        };
+
+        menuButtons.forEach(function (button, index) {
+          button.addEventListener('click', function () {
+            showMenuPage(index);
+            lightbox.showModal();
+          });
+        });
+
+        document.getElementById('lbClose').addEventListener('click', function () {
+          lightbox.close();
+        });
+        document.getElementById('lbPrev').addEventListener('click', function () {
+          showMenuPage(lbIndex - 1);
+        });
+        document.getElementById('lbNext').addEventListener('click', function () {
+          showMenuPage(lbIndex + 1);
+        });
+
+        // Clicking the dimmed backdrop (outside the panel) closes the dialog.
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) lightbox.close();
+        });
+
+        lightbox.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); showMenuPage(lbIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); showMenuPage(lbIndex + 1); }
+        });
+      }
+
+      /* ---------- Footer year ---------- */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
