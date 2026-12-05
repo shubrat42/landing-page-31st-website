@@ -871,7 +871,8 @@
     .field label .req,
     .field legend .req { color: var(--gold); }
     .field input[type="text"],
-    .field input[type="tel"] {
+    .field input[type="tel"],
+    .field input[type="number"] {
       width: 100%;
       padding: 14px 16px;
       border: 1px solid rgba(255, 255, 255, 0.11);
@@ -892,6 +893,12 @@
       box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
     }
     .field input[aria-invalid="true"] { border-color: rgba(222, 143, 122, 0.7); }
+    .field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .field input[type="number"]::-webkit-outer-spin-button,
+    .field input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
     .pills { display: flex; gap: 8px; }
     .pill { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
     .pill input {
@@ -1842,11 +1849,11 @@
               </p>
             </div>
             <div class="priv-col">
-              <p class="p-label">Late Booking Policy</p>
+              <p class="p-label">Last Minute Booking</p>
               <p class="priv-value plus"><span class="sign">+</span>₹1,000<em>Surcharge</em></p>
               <p class="priv-copy">
-                Late bookings carry an additional ₹1,000 surcharge. No exceptions—and no walk-ins
-                at the door.
+                Last minute bookings carry an additional ₹1,000 surcharge. No exceptions—and no
+                walk-ins at the door.
               </p>
             </div>
           </div>
@@ -1883,6 +1890,31 @@
               <label for="guestPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
               <input id="guestPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required aria-describedby="phoneErr" />
               <p class="err" id="phoneErr" role="alert" hidden></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Coming As <span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills" id="partyPills">
+                <label class="pill">
+                  <input type="radio" name="party" value="Adults" />
+                  <span>Adults</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="party" value="Children" />
+                  <span>Children</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="party" value="Couple" />
+                  <span>Couple</span>
+                </label>
+              </div>
+              <p class="err" id="partyErr" role="alert" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="guestPeople">How Many People <span class="req" aria-hidden="true">*</span></label>
+              <input id="guestPeople" name="people" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="Total coming to eat" required aria-describedby="peopleErr" />
+              <p class="err" id="peopleErr" role="alert" hidden></p>
             </div>
 
             <fieldset class="field">
@@ -2057,12 +2089,16 @@
       var form = document.getElementById('bookingForm');
       var nameInput = document.getElementById('guestName');
       var phoneInput = document.getElementById('guestPhone');
+      var partyPills = document.getElementById('partyPills');
       var foodPills = document.getElementById('foodPills');
       var drinkPills = document.getElementById('drinkPills');
+      var peopleInput = document.getElementById('guestPeople');
       var nameErr = document.getElementById('nameErr');
       var phoneErr = document.getElementById('phoneErr');
+      var partyErr = document.getElementById('partyErr');
       var foodErr = document.getElementById('foodErr');
       var drinkErr = document.getElementById('drinkErr');
+      var peopleErr = document.getElementById('peopleErr');
       var fallback = document.getElementById('formFallback');
 
       function setError(input, errorEl, message) {
@@ -2089,7 +2125,11 @@
 
       nameInput.addEventListener('input', function () { clearError(nameInput, nameErr); });
       phoneInput.addEventListener('input', function () { clearError(phoneInput, phoneErr); });
+      peopleInput.addEventListener('input', function () { clearError(peopleInput, peopleErr); });
 
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="party"]'), function (radio) {
+        radio.addEventListener('change', function () { clearError(partyPills, partyErr); });
+      });
       Array.prototype.forEach.call(form.querySelectorAll('input[name="food"]'), function (radio) {
         radio.addEventListener('change', function () { clearError(foodPills, foodErr); });
       });
@@ -2103,12 +2143,16 @@
 
         var name = nameInput.value.trim();
         var phone = digitsOnly(phoneInput.value);
+        var people = peopleInput.value.trim();
+        var party = form.querySelector('input[name="party"]:checked');
         var food = form.querySelector('input[name="food"]:checked');
         var beverage = form.querySelector('input[name="beverage"]:checked');
         var firstInvalid = null;
 
         clearError(nameInput, nameErr);
         clearError(phoneInput, phoneErr);
+        clearError(peopleInput, peopleErr);
+        clearError(partyPills, partyErr);
         clearError(foodPills, foodErr);
         clearError(drinkPills, drinkErr);
 
@@ -2129,6 +2173,19 @@
         } else if (!/^[6-9]\d{9}$/.test(phone)) {
           setError(phoneInput, phoneErr, 'Enter a valid 10-digit Indian mobile number.');
           firstInvalid = firstInvalid || phoneInput;
+        }
+
+        if (!party) {
+          setError(partyPills, partyErr, 'Please choose who is coming.');
+          firstInvalid = firstInvalid || partyPills.querySelector('input');
+        }
+
+        if (!people) {
+          setError(peopleInput, peopleErr, 'Please enter how many people are coming.');
+          firstInvalid = firstInvalid || peopleInput;
+        } else if (!/^\d+$/.test(people) || Number(people) < 1 || Number(people) > 30) {
+          setError(peopleInput, peopleErr, 'Enter a number between 1 and 30.');
+          firstInvalid = firstInvalid || peopleInput;
         }
 
         if (!food) {
@@ -2154,6 +2211,8 @@
           '',
           '*Name:* ' + name,
           '*Phone:* ' + phone,
+          '*Coming As:* ' + party.value,
+          '*How Many People:* ' + people,
           '*Food Preference:* ' + food.value,
           '*Beverage Preference:* ' + beverage.value,
           '',
