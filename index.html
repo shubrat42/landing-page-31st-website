@@ -902,77 +902,18 @@
     }
     .field select[aria-invalid="true"] { border-color: rgba(176, 80, 58, 0.7); }
     .field select option { color: var(--bone); background: #ffffff; }
-    .pills { display: flex; gap: 8px; }
-    .pill { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
-    .pill input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-      cursor: pointer;
-      z-index: 2;
-    }
-    .pill span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 14px 10px;
-      border: 1px solid rgba(36, 29, 18, 0.16);
-      border-radius: 10px;
-      background: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 300;
-      line-height: 1.2;
-      color: var(--muted);
-      text-align: center;
-      transition: border-color 0.25s, background-color 0.25s, color 0.25s, box-shadow 0.25s;
-    }
-    .pill span::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      flex: none;
-      border-radius: 50%;
-      border: 1px solid currentColor;
-      opacity: 0.55;
-      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s, opacity 0.25s;
-    }
-    .pill:hover span {
-      color: var(--champagne);
-      border-color: rgba(201, 162, 39, 0.4);
-    }
-    .pill input:checked + span {
-      color: var(--champagne);
-      border-color: rgba(201, 162, 39, 0.62);
-      background: rgba(201, 162, 39, 0.12);
-      box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.16);
-    }
-    .pill input:checked + span::before {
-      background: var(--gold-soft);
-      border-color: var(--gold-soft);
-      opacity: 1;
-      box-shadow: 0 0 10px rgba(201, 162, 39, 0.65);
-    }
-    .pill input:focus-visible + span {
-      outline: 2px solid rgba(201, 162, 39, 0.7);
-      outline-offset: 2px;
-    }
-    .pills[aria-invalid="true"] .pill span { border-color: rgba(176, 80, 58, 0.55); }
     .field-wide { grid-column: 1 / -1; }
-    .guest-counts {
+    .count-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    .guest-counts .field label {
+    .count-grid .field label {
       font-size: 0.6rem;
       letter-spacing: 0.14em;
       margin-bottom: 7px;
     }
-    .guest-counts select {
+    .count-grid select {
       padding: 13px 34px 13px 14px;
       background-position: right 12px center;
     }
@@ -995,7 +936,7 @@
       letter-spacing: 0.04em;
       color: var(--gold);
     }
-    .guest-counts[aria-invalid="true"] select { border-color: rgba(176, 80, 58, 0.7); }
+    .count-grid[aria-invalid="true"] select { border-color: rgba(176, 80, 58, 0.7); }
     .err {
       margin-top: 7px;
       font-size: 0.71rem;
@@ -1310,9 +1251,8 @@
         gap: 8px;
       }
       .hero-actions .btn { width: 100%; }
-      .pills { flex-direction: column; }
-      .guest-counts { gap: 8px; }
-      .guest-counts select { padding: 12px 28px 12px 10px; background-position: right 9px center; }
+      .count-grid { gap: 8px; }
+      .count-grid select { padding: 12px 28px 12px 10px; background-position: right 9px center; }
       .submit-btn { font-size: 0.62rem; letter-spacing: 0.1em; }
     }
 
@@ -2139,7 +2079,7 @@
 
             <fieldset class="field field-wide">
               <legend>Guests Coming <span class="req" aria-hidden="true">*</span></legend>
-              <div class="guest-counts" id="guestCounts">
+              <div class="count-grid" id="guestCounts">
                 <div class="field">
                   <label for="guestAdults">Adults</label>
                   <select id="guestAdults" name="adults" aria-describedby="guestErr">
@@ -2187,9 +2127,44 @@
                     <option value="15">15</option>
                   </select>
                 </div>
+              </div>
+              <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
+              <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
+              <p class="err" id="guestErr" role="alert" hidden></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
+              <div class="count-grid" id="foodCounts">
                 <div class="field">
-                  <label for="guestChildren">Children</label>
-                  <select id="guestChildren" name="children" aria-describedby="guestErr">
+                  <label for="foodVeg">Veg</label>
+                  <select id="foodVeg" name="veg" aria-describedby="foodErr">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="foodNonVeg">Non-Veg</label>
+                  <select id="foodNonVeg" name="nonveg" aria-describedby="foodErr">
                     <option value="0" selected>0</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -2214,37 +2189,64 @@
                   </select>
                 </div>
               </div>
-              <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
-              <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
-              <p class="err" id="guestErr" role="alert" hidden></p>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
-              <div class="pills" id="foodPills">
-                <label class="pill">
-                  <input type="radio" name="food" value="Veg" />
-                  <span>Veg</span>
-                </label>
-                <label class="pill">
-                  <input type="radio" name="food" value="Non-Veg" />
-                  <span>Non-Veg</span>
-                </label>
-              </div>
               <p class="err" id="foodErr" role="alert" hidden></p>
             </fieldset>
 
             <fieldset class="field">
               <legend>Beverage Preference <span class="req" aria-hidden="true">*</span></legend>
-              <div class="pills" id="drinkPills">
-                <label class="pill">
-                  <input type="radio" name="beverage" value="With Drinks" />
-                  <span>With Drinks</span>
-                </label>
-                <label class="pill">
-                  <input type="radio" name="beverage" value="Without Drinks" />
-                  <span>Without Drinks</span>
-                </label>
+              <div class="count-grid" id="drinkCounts">
+                <div class="field">
+                  <label for="drinkWith">With Drinks</label>
+                  <select id="drinkWith" name="withdrinks" aria-describedby="drinkErr">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="drinkWithout">Without Drinks</label>
+                  <select id="drinkWithout" name="withoutdrinks" aria-describedby="drinkErr">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                  </select>
+                </div>
               </div>
               <p class="err" id="drinkErr" role="alert" hidden></p>
             </fieldset>
@@ -2391,12 +2393,15 @@
       var form = document.getElementById('bookingForm');
       var nameInput = document.getElementById('guestName');
       var phoneInput = document.getElementById('guestPhone');
-      var foodPills = document.getElementById('foodPills');
-      var drinkPills = document.getElementById('drinkPills');
       var guestCounts = document.getElementById('guestCounts');
+      var foodCounts = document.getElementById('foodCounts');
+      var drinkCounts = document.getElementById('drinkCounts');
       var adultInput = document.getElementById('guestAdults');
       var coupleInput = document.getElementById('guestCouples');
-      var childrenInput = document.getElementById('guestChildren');
+      var vegInput = document.getElementById('foodVeg');
+      var nonVegInput = document.getElementById('foodNonVeg');
+      var withDrinksInput = document.getElementById('drinkWith');
+      var withoutDrinksInput = document.getElementById('drinkWithout');
       var guestTotalValue = document.getElementById('guestTotalValue');
       var nameErr = document.getElementById('nameErr');
       var phoneErr = document.getElementById('phoneErr');
@@ -2432,22 +2437,21 @@
       function updateGuestTotal() {
         var adults = Number(adultInput.value) || 0;
         var couples = Number(coupleInput.value) || 0;
-        var children = Number(childrenInput.value) || 0;
-        if (guestTotalValue) guestTotalValue.textContent = String(adults + couples * 2 + children);
+        if (guestTotalValue) guestTotalValue.textContent = String(adults + couples * 2);
       }
 
-      [adultInput, coupleInput, childrenInput].forEach(function (select) {
+      [adultInput, coupleInput].forEach(function (select) {
         select.addEventListener('change', function () {
           clearError(guestCounts, guestErr);
           updateGuestTotal();
         });
       });
       updateGuestTotal();
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="food"]'), function (radio) {
-        radio.addEventListener('change', function () { clearError(foodPills, foodErr); });
+      [vegInput, nonVegInput].forEach(function (select) {
+        select.addEventListener('change', function () { clearError(foodCounts, foodErr); });
       });
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="beverage"]'), function (radio) {
-        radio.addEventListener('change', function () { clearError(drinkPills, drinkErr); });
+      [withDrinksInput, withoutDrinksInput].forEach(function (select) {
+        select.addEventListener('change', function () { clearError(drinkCounts, drinkErr); });
       });
 
       form.addEventListener('submit', function (event) {
@@ -2458,17 +2462,18 @@
         var phone = digitsOnly(phoneInput.value);
         var adults = Number(adultInput.value) || 0;
         var couples = Number(coupleInput.value) || 0;
-        var children = Number(childrenInput.value) || 0;
-        var guests = adults + couples * 2 + children;
-        var food = form.querySelector('input[name="food"]:checked');
-        var beverage = form.querySelector('input[name="beverage"]:checked');
+        var guests = adults + couples * 2;
+        var veg = Number(vegInput.value) || 0;
+        var nonVeg = Number(nonVegInput.value) || 0;
+        var withDrinks = Number(withDrinksInput.value) || 0;
+        var withoutDrinks = Number(withoutDrinksInput.value) || 0;
         var firstInvalid = null;
 
         clearError(nameInput, nameErr);
         clearError(phoneInput, phoneErr);
         clearError(guestCounts, guestErr);
-        clearError(foodPills, foodErr);
-        clearError(drinkPills, drinkErr);
+        clearError(foodCounts, foodErr);
+        clearError(drinkCounts, drinkErr);
 
         if (!name) {
           setError(nameInput, nameErr, 'Please enter your full name.');
@@ -2494,14 +2499,14 @@
           firstInvalid = firstInvalid || adultInput;
         }
 
-        if (!food) {
-          setError(foodPills, foodErr, 'Please choose a food preference.');
-          firstInvalid = firstInvalid || foodPills.querySelector('input');
+        if (veg + nonVeg < 1) {
+          setError(foodCounts, foodErr, 'Please add at least one veg or non-veg guest.');
+          firstInvalid = firstInvalid || vegInput;
         }
 
-        if (!beverage) {
-          setError(drinkPills, drinkErr, 'Please choose a beverage preference.');
-          firstInvalid = firstInvalid || drinkPills.querySelector('input');
+        if (withDrinks + withoutDrinks < 1) {
+          setError(drinkCounts, drinkErr, 'Please add at least one guest with or without drinks.');
+          firstInvalid = firstInvalid || withDrinksInput;
         }
 
         if (firstInvalid) {
@@ -2519,10 +2524,11 @@
           '*Phone:* ' + phone,
           '*Adults:* ' + adults,
           '*Couple:* ' + couples,
-          '*Children:* ' + children,
           '*Total Guests:* ' + guests,
-          '*Food Preference:* ' + food.value,
-          '*Beverage Preference:* ' + beverage.value,
+          '*Veg:* ' + veg,
+          '*Non-Veg:* ' + nonVeg,
+          '*With Drinks:* ' + withDrinks,
+          '*Without Drinks:* ' + withoutDrinks,
           '',
           'Please review my request and confirm my spot. Thank you.'
         ].join('\n');
