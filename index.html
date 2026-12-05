@@ -961,6 +961,41 @@
       outline-offset: 2px;
     }
     .pills[aria-invalid="true"] .pill span { border-color: rgba(176, 80, 58, 0.55); }
+    .field-wide { grid-column: 1 / -1; }
+    .guest-counts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .guest-counts .field label {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 7px;
+    }
+    .guest-counts select {
+      padding: 13px 34px 13px 14px;
+      background-position: right 12px center;
+    }
+    .guest-hint {
+      margin-top: 9px;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .guest-total {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .guest-total strong {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .guest-counts[aria-invalid="true"] select { border-color: rgba(176, 80, 58, 0.7); }
     .err {
       margin-top: 7px;
       font-size: 0.71rem;
@@ -1276,6 +1311,8 @@
       }
       .hero-actions .btn { width: 100%; }
       .pills { flex-direction: column; }
+      .guest-counts { gap: 8px; }
+      .guest-counts select { padding: 12px 28px 12px 10px; background-position: right 9px center; }
       .submit-btn { font-size: 0.62rem; letter-spacing: 0.1em; }
     }
 
@@ -2100,62 +2137,87 @@
               <p class="err" id="phoneErr" role="alert" hidden></p>
             </div>
 
-            <fieldset class="field">
-              <legend>Coming As <span class="req" aria-hidden="true">*</span></legend>
-              <div class="pills" id="partyPills">
-                <label class="pill">
-                  <input type="radio" name="party" value="Adults" />
-                  <span>Adults</span>
-                </label>
-                <label class="pill">
-                  <input type="radio" name="party" value="Couple" />
-                  <span>Couple</span>
-                </label>
-                <label class="pill">
-                  <input type="radio" name="party" value="Family" />
-                  <span>Family</span>
-                </label>
+            <fieldset class="field field-wide">
+              <legend>Guests Coming <span class="req" aria-hidden="true">*</span></legend>
+              <div class="guest-counts" id="guestCounts">
+                <div class="field">
+                  <label for="guestAdults">Adults</label>
+                  <select id="guestAdults" name="adults" aria-describedby="guestErr">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="guestCouples">Couple</label>
+                  <select id="guestCouples" name="couples" aria-describedby="guestErr">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="guestChildren">Children</label>
+                  <select id="guestChildren" name="children" aria-describedby="guestErr">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                  </select>
+                </div>
               </div>
-              <p class="err" id="partyErr" role="alert" hidden></p>
+              <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
+              <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
+              <p class="err" id="guestErr" role="alert" hidden></p>
             </fieldset>
-
-            <div class="field">
-              <label for="guestPeople"><span id="peopleLabelText">How Many People</span> <span class="req" aria-hidden="true">*</span></label>
-              <select id="guestPeople" name="people" required aria-describedby="peopleErr">
-                <option value="" selected disabled>Select number of people</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-                <option value="11">11</option>
-                <option value="12">12</option>
-                <option value="13">13</option>
-                <option value="14">14</option>
-                <option value="15">15</option>
-                <option value="16">16</option>
-                <option value="17">17</option>
-                <option value="18">18</option>
-                <option value="19">19</option>
-                <option value="20">20</option>
-                <option value="21">21</option>
-                <option value="22">22</option>
-                <option value="23">23</option>
-                <option value="24">24</option>
-                <option value="25">25</option>
-                <option value="26">26</option>
-                <option value="27">27</option>
-                <option value="28">28</option>
-                <option value="29">29</option>
-                <option value="30">30</option>
-              </select>
-              <p class="err" id="peopleErr" role="alert" hidden></p>
-            </div>
 
             <fieldset class="field">
               <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
@@ -2329,16 +2391,18 @@
       var form = document.getElementById('bookingForm');
       var nameInput = document.getElementById('guestName');
       var phoneInput = document.getElementById('guestPhone');
-      var partyPills = document.getElementById('partyPills');
       var foodPills = document.getElementById('foodPills');
       var drinkPills = document.getElementById('drinkPills');
-      var peopleInput = document.getElementById('guestPeople');
+      var guestCounts = document.getElementById('guestCounts');
+      var adultInput = document.getElementById('guestAdults');
+      var coupleInput = document.getElementById('guestCouples');
+      var childrenInput = document.getElementById('guestChildren');
+      var guestTotalValue = document.getElementById('guestTotalValue');
       var nameErr = document.getElementById('nameErr');
       var phoneErr = document.getElementById('phoneErr');
-      var partyErr = document.getElementById('partyErr');
+      var guestErr = document.getElementById('guestErr');
       var foodErr = document.getElementById('foodErr');
       var drinkErr = document.getElementById('drinkErr');
-      var peopleErr = document.getElementById('peopleErr');
       var fallback = document.getElementById('formFallback');
 
       function setError(input, errorEl, message) {
@@ -2365,23 +2429,20 @@
 
       nameInput.addEventListener('input', function () { clearError(nameInput, nameErr); });
       phoneInput.addEventListener('input', function () { clearError(phoneInput, phoneErr); });
-      ['input', 'change'].forEach(function (evt) {
-        peopleInput.addEventListener(evt, function () { clearError(peopleInput, peopleErr); });
-      });
+      function updateGuestTotal() {
+        var adults = Number(adultInput.value) || 0;
+        var couples = Number(coupleInput.value) || 0;
+        var children = Number(childrenInput.value) || 0;
+        if (guestTotalValue) guestTotalValue.textContent = String(adults + couples * 2 + children);
+      }
 
-      var peopleLabelText = document.getElementById('peopleLabelText');
-      var partyLabels = {
-        Adults: 'How Many Adults',
-        Couple: 'How Many in the Couple',
-        Family: 'How Many in the Family'
-      };
-
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="party"]'), function (radio) {
-        radio.addEventListener('change', function () {
-          clearError(partyPills, partyErr);
-          if (peopleLabelText) peopleLabelText.textContent = partyLabels[radio.value] || 'How Many People';
+      [adultInput, coupleInput, childrenInput].forEach(function (select) {
+        select.addEventListener('change', function () {
+          clearError(guestCounts, guestErr);
+          updateGuestTotal();
         });
       });
+      updateGuestTotal();
       Array.prototype.forEach.call(form.querySelectorAll('input[name="food"]'), function (radio) {
         radio.addEventListener('change', function () { clearError(foodPills, foodErr); });
       });
@@ -2395,16 +2456,17 @@
 
         var name = nameInput.value.trim();
         var phone = digitsOnly(phoneInput.value);
-        var people = peopleInput.value.trim();
-        var party = form.querySelector('input[name="party"]:checked');
+        var adults = Number(adultInput.value) || 0;
+        var couples = Number(coupleInput.value) || 0;
+        var children = Number(childrenInput.value) || 0;
+        var guests = adults + couples * 2 + children;
         var food = form.querySelector('input[name="food"]:checked');
         var beverage = form.querySelector('input[name="beverage"]:checked');
         var firstInvalid = null;
 
         clearError(nameInput, nameErr);
         clearError(phoneInput, phoneErr);
-        clearError(peopleInput, peopleErr);
-        clearError(partyPills, partyErr);
+        clearError(guestCounts, guestErr);
         clearError(foodPills, foodErr);
         clearError(drinkPills, drinkErr);
 
@@ -2427,17 +2489,9 @@
           firstInvalid = firstInvalid || phoneInput;
         }
 
-        if (!party) {
-          setError(partyPills, partyErr, 'Please choose who is coming.');
-          firstInvalid = firstInvalid || partyPills.querySelector('input');
-        }
-
-        if (!people) {
-          setError(peopleInput, peopleErr, 'Please enter how many people are coming.');
-          firstInvalid = firstInvalid || peopleInput;
-        } else if (!/^\d+$/.test(people) || Number(people) < 1 || Number(people) > 30) {
-          setError(peopleInput, peopleErr, 'Enter a number between 1 and 30.');
-          firstInvalid = firstInvalid || peopleInput;
+        if (guests < 1) {
+          setError(guestCounts, guestErr, 'Please add at least one guest.');
+          firstInvalid = firstInvalid || adultInput;
         }
 
         if (!food) {
@@ -2463,8 +2517,10 @@
           '',
           '*Name:* ' + name,
           '*Phone:* ' + phone,
-          '*Coming As:* ' + party.value,
-          '*How Many People:* ' + people,
+          '*Adults:* ' + adults,
+          '*Couple:* ' + couples,
+          '*Children:* ' + children,
+          '*Total Guests:* ' + guests,
           '*Food Preference:* ' + food.value,
           '*Beverage Preference:* ' + beverage.value,
           '',
