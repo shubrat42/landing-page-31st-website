@@ -384,6 +384,13 @@
       transition: color 0.25s, border-color 0.25s;
     }
     .hero-contact-dir:hover { color: var(--gold-bright); border-color: var(--gold); }
+    .hero-booking {
+      width: 100%;
+      margin-top: clamp(64px, 9vw, 112px);
+      scroll-margin-top: 130px;
+      text-align: left;
+    }
+    .hero-booking .sec-head.center { text-align: center; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -1429,6 +1436,220 @@
             <li><span>Setting</span><strong>Rooftop, Panvel</strong></li>
             <li><span>Guest list</span><strong>150 maximum</strong></li>
           </ul>
+
+          <section class="hero-booking" id="booking">
+            <div class="sec-head center">
+              <p class="kicker justify">Request an Invite</p>
+              <h2>Reserve your place<br /><em>on the rooftop.</em></h2>
+              <p class="sec-sub">
+                Submit your details below via WhatsApp. Our manager will review your request, call you
+                personally, and confirm your spot.
+              </p>
+            </div>
+
+            <!-- The manager's WhatsApp number is configured in WHATSAPP_NUMBER in the script at the bottom of this file. -->
+            <form class="book-card reveal" id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="guestName">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="guestName" name="name" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="nameErr" />
+                  <p class="err" id="nameErr" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="guestPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                  <input id="guestPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required aria-describedby="phoneErr" />
+                  <p class="err" id="phoneErr" role="alert" hidden></p>
+                </div>
+
+                <fieldset class="field field-wide">
+                  <legend>Guests Coming <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="count-grid" id="guestCounts">
+                    <div class="field">
+                      <label for="guestAdults">Adults</label>
+                      <select id="guestAdults" name="adults" aria-describedby="guestErr">
+                        <option value="0">0</option>
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="guestCouples">Couple</label>
+                      <select id="guestCouples" name="couples" aria-describedby="guestErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
+                  <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
+                  <p class="err" id="guestErr" role="alert" hidden></p>
+                </fieldset>
+
+                <fieldset class="field">
+                  <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="count-grid" id="foodCounts">
+                    <div class="field">
+                      <label for="foodVeg">Veg</label>
+                      <select id="foodVeg" name="veg" aria-describedby="foodErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="foodNonVeg">Non-Veg</label>
+                      <select id="foodNonVeg" name="nonveg" aria-describedby="foodErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="err" id="foodErr" role="alert" hidden></p>
+                </fieldset>
+
+                <fieldset class="field">
+                  <legend>Beverage Preference <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="count-grid" id="drinkCounts">
+                    <div class="field">
+                      <label for="drinkWith">With Drinks</label>
+                      <select id="drinkWith" name="withdrinks" aria-describedby="drinkErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="drinkWithout">Without Drinks</label>
+                      <select id="drinkWithout" name="withoutdrinks" aria-describedby="drinkErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="err" id="drinkErr" role="alert" hidden></p>
+                </fieldset>
+
+                <div class="form-submit">
+                  <button class="btn btn-gold submit-btn" type="submit">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.03s.87 2.35 1 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" /></svg>
+                    Send Pre-Booking on WhatsApp
+                  </button>
+                  <p class="sales-note">
+                    No payment is collected on this page. Your request goes directly to our manager,
+                    and entry stays subject to confirmation.
+                  </p>
+                  <p class="form-fallback" id="formFallback" hidden></p>
+                </div>
+              </div>
+            </form>
+          </section>
         </div>
       </div>
       <span class="scroll-cue" aria-hidden="true"></span>
@@ -2149,222 +2370,6 @@
       </div>
     </section>
 
-    <!-- ================= BOOKING ================= -->
-    <section class="section" id="booking">
-      <div class="shell">
-        <div class="sec-head center reveal">
-          <p class="kicker justify"><span class="num">06</span> Request an Invite</p>
-          <h2>Reserve your place<br /><em>on the rooftop.</em></h2>
-          <p class="sec-sub">
-            Submit your details below via WhatsApp. Our manager will review your request, call you
-            personally, and confirm your spot.
-          </p>
-        </div>
-
-        <!-- The manager's WhatsApp number is configured in WHATSAPP_NUMBER in the script at the bottom of this file. -->
-        <form class="book-card reveal" id="bookingForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="guestName">Full Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="guestName" name="name" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="nameErr" />
-              <p class="err" id="nameErr" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="guestPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
-              <input id="guestPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required aria-describedby="phoneErr" />
-              <p class="err" id="phoneErr" role="alert" hidden></p>
-            </div>
-
-            <fieldset class="field field-wide">
-              <legend>Guests Coming <span class="req" aria-hidden="true">*</span></legend>
-              <div class="count-grid" id="guestCounts">
-                <div class="field">
-                  <label for="guestAdults">Adults</label>
-                  <select id="guestAdults" name="adults" aria-describedby="guestErr">
-                    <option value="0">0</option>
-                    <option value="1" selected>1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="guestCouples">Couple</label>
-                  <select id="guestCouples" name="couples" aria-describedby="guestErr">
-                    <option value="0" selected>0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                  </select>
-                </div>
-              </div>
-              <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
-              <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
-              <p class="err" id="guestErr" role="alert" hidden></p>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>Food Preference <span class="req" aria-hidden="true">*</span></legend>
-              <div class="count-grid" id="foodCounts">
-                <div class="field">
-                  <label for="foodVeg">Veg</label>
-                  <select id="foodVeg" name="veg" aria-describedby="foodErr">
-                    <option value="0" selected>0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="foodNonVeg">Non-Veg</label>
-                  <select id="foodNonVeg" name="nonveg" aria-describedby="foodErr">
-                    <option value="0" selected>0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                  </select>
-                </div>
-              </div>
-              <p class="err" id="foodErr" role="alert" hidden></p>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>Beverage Preference <span class="req" aria-hidden="true">*</span></legend>
-              <div class="count-grid" id="drinkCounts">
-                <div class="field">
-                  <label for="drinkWith">With Drinks</label>
-                  <select id="drinkWith" name="withdrinks" aria-describedby="drinkErr">
-                    <option value="0" selected>0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="drinkWithout">Without Drinks</label>
-                  <select id="drinkWithout" name="withoutdrinks" aria-describedby="drinkErr">
-                    <option value="0" selected>0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                  </select>
-                </div>
-              </div>
-              <p class="err" id="drinkErr" role="alert" hidden></p>
-            </fieldset>
-
-            <div class="form-submit">
-              <button class="btn btn-gold submit-btn" type="submit">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.03s.87 2.35 1 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" /></svg>
-                Send Pre-Booking on WhatsApp
-              </button>
-              <p class="sales-note">
-                No payment is collected on this page. Your request goes directly to our manager,
-                and entry stays subject to confirmation.
-              </p>
-              <p class="form-fallback" id="formFallback" hidden></p>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
   </main>
 
   <!-- ================= FOOTER ================= -->
