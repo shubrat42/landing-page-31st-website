@@ -27,8 +27,8 @@
       --charcoal: #ffffff;
       --champagne: #241d12;
       --bone: #332b20;
-      --muted: #6b6357;
-      --muted-dim: #776e61;
+      --muted: #4f4738;
+      --muted-dim: #5f5648;
       --gold: #9a7418;
       --gold-soft: #a67c1e;
       --gold-bright: #8a6410;
@@ -251,7 +251,7 @@
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(36, 29, 18, 0.64);
+      color: rgba(36, 29, 18, 0.82);
       transition: color 0.3s;
     }
     .nav-links a::after {
@@ -286,8 +286,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center 55%;
-      opacity: 0.85;
-      filter: saturate(0.92) contrast(1.02) brightness(1.04);
+      opacity: 0.72;
+      filter: saturate(0.85) contrast(0.98) brightness(1.06);
       animation: heroDrift 26s var(--ease) both;
     }
     .hero-veil {
@@ -295,7 +295,7 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(180deg, rgba(250, 247, 241, 0.96) 0%, rgba(250, 247, 241, 0.74) 32%, rgba(250, 247, 241, 0.7) 68%, var(--ink) 100%),
+        linear-gradient(180deg, rgba(250, 247, 241, 0.97) 0%, rgba(250, 247, 241, 0.88) 32%, rgba(250, 247, 241, 0.86) 68%, var(--ink) 100%),
         radial-gradient(62% 58% at 50% 46%, rgba(201, 162, 39, 0.14), transparent 72%);
     }
     @keyframes heroDrift {
@@ -310,80 +310,6 @@
       align-items: center;
       text-align: center;
     }
-    .hero-contact {
-      width: 100%;
-      margin-bottom: clamp(28px, 4vw, 44px);
-      padding: clamp(20px, 2.4vw, 26px) clamp(20px, 3vw, 32px);
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.7fr);
-      align-items: center;
-      gap: 18px 36px;
-      border: 1px solid var(--line-gold);
-      border-radius: 14px;
-      background: rgba(255, 252, 245, 0.84);
-      backdrop-filter: blur(10px) saturate(1.1);
-      box-shadow: 0 20px 44px rgba(36, 29, 18, 0.06);
-      text-align: left;
-    }
-    .hero-contact-kicker {
-      font-size: 0.56rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .hero-contact-title {
-      margin-top: 6px;
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 2vw, 1.6rem);
-      line-height: 1.15;
-      color: var(--champagne);
-    }
-    .hero-contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px 22px;
-    }
-    .hero-contact-item { min-width: 0; }
-    .hero-contact-label {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 0.52rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted-dim);
-    }
-    .hero-contact-value {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--bone);
-    }
-    a.hero-contact-value {
-      border-bottom: 1px solid var(--line-gold);
-      transition: color 0.25s, border-color 0.25s;
-    }
-    a.hero-contact-value:hover { color: var(--gold); border-color: var(--gold); }
-    .hero-contact-address {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
-    .hero-contact-dir {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border-bottom: 1px solid var(--line-gold);
-      transition: color 0.25s, border-color 0.25s;
-    }
-    .hero-contact-dir:hover { color: var(--gold-bright); border-color: var(--gold); }
     .hero-booking {
       width: 100%;
       margin-top: clamp(64px, 9vw, 112px);
@@ -435,10 +361,10 @@
     .hero .lede {
       margin-top: clamp(20px, 2.6vw, 28px);
       max-width: 60ch;
-      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      font-size: clamp(0.98rem, 1.15vw, 1.08rem);
       font-weight: 400;
       line-height: 1.8;
-      color: var(--muted);
+      color: var(--bone);
       text-wrap: pretty;
     }
     .hero-actions {
@@ -565,8 +491,8 @@
       padding-right: 20px;
     }
     .exp-card p {
-      font-size: 0.85rem;
-      font-weight: 300;
+      font-size: 0.87rem;
+      font-weight: 400;
       line-height: 1.7;
       color: var(--muted);
     }
@@ -748,9 +674,9 @@
       align-items: center;
       gap: 12px;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(36, 29, 18, 0.055);
+      border-bottom: 1px solid rgba(36, 29, 18, 0.075);
       font-size: 0.9rem;
-      font-weight: 300;
+      font-weight: 400;
       letter-spacing: 0.01em;
       color: var(--bone);
     }
@@ -790,8 +716,8 @@
       margin-top: 20px;
       font-size: 0.78rem;
       font-style: italic;
-      font-weight: 300;
-      color: var(--muted-dim);
+      font-weight: 400;
+      color: var(--muted);
     }
     .menu-note {
       margin-top: 18px;
@@ -872,7 +798,7 @@
     .priv-copy {
       max-width: 40ch;
       font-size: 0.88rem;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.75;
       color: var(--muted);
     }
@@ -1085,8 +1011,8 @@
     .foot-logo { width: 178px; height: auto; }
     .foot-tag {
       max-width: 30ch;
-      font-size: 0.82rem;
-      font-weight: 300;
+      font-size: 0.84rem;
+      font-weight: 400;
       line-height: 1.7;
       color: var(--muted);
     }
@@ -1096,7 +1022,7 @@
       gap: 4px;
       margin-bottom: 16px;
       font-size: 0.86rem;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.55;
       color: var(--bone);
     }
@@ -1108,10 +1034,10 @@
       color: var(--muted-dim);
     }
     .foot-note {
-      font-size: 0.78rem;
-      font-weight: 300;
+      font-size: 0.79rem;
+      font-weight: 400;
       line-height: 1.75;
-      color: var(--muted-dim);
+      color: var(--muted);
     }
     .foot-note strong {
       display: block;
@@ -1278,9 +1204,6 @@
       .dish-list { grid-template-columns: 1fr; }
       .dish-list li { padding: 12px 0; }
       .form-grid { grid-template-columns: 1fr; }
-      .hero-contact { grid-template-columns: 1fr; gap: 16px; }
-      .hero-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-contact-item:last-child { grid-column: 1 / -1; }
       .book-card { border-radius: 18px; }
       .exp-card { padding: 26px 22px; }
       .menu-title-row { flex-direction: column; gap: 6px; align-items: flex-start; }
@@ -1391,28 +1314,6 @@
 
       <div class="shell">
         <div class="hero-inner">
-          <section class="hero-contact" aria-labelledby="heroContactTitle">
-            <div>
-              <p class="hero-contact-kicker">Contact &amp; Location</p>
-              <p class="hero-contact-title" id="heroContactTitle">Modern Lunch Home, Panvel</p>
-            </div>
-            <div class="hero-contact-grid">
-              <div class="hero-contact-item">
-                <span class="hero-contact-label">Call</span>
-                <a class="hero-contact-value" data-contact-call href="tel:+919876543210"><span data-contact-number>+91 98765 43210</span></a>
-              </div>
-              <div class="hero-contact-item">
-                <span class="hero-contact-label">WhatsApp</span>
-                <a class="hero-contact-value" data-contact-whatsapp href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">Message the manager</a>
-              </div>
-              <div class="hero-contact-item">
-                <span class="hero-contact-label">Venue</span>
-                <p class="hero-contact-value hero-contact-address">Old Mumbai&ndash;Pune Highway, Panvel</p>
-                <a class="hero-contact-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Modern+Lunch+Home+Panvel" target="_blank" rel="noopener noreferrer">Directions</a>
-              </div>
-            </div>
-          </section>
-
           <span class="badge">
             <span class="dot" aria-hidden="true"></span>
             Only 150 Spots Available <span class="sep" aria-hidden="true">|</span> Pre-Book Only
@@ -1739,16 +1640,16 @@
 
         <div class="space-grid reveal" aria-label="Photographs of the restaurant">
           <figure class="space-card">
-            <img src="assets/space/rooftop-terrace.jpg" alt="Covered rooftop terrace with dining tables, plants and string lights" width="1200" height="800" loading="lazy" decoding="async" />
-            <figcaption><span class="space-tag">Rooftop</span><h4>Covered terrace seating</h4></figcaption>
+            <img src="assets/space/rooftop-terrace.jpg" alt="Covered ground floor with dining tables, plants and string lights" width="1200" height="800" loading="lazy" decoding="async" />
+            <figcaption><span class="space-tag">Rooftop</span><h4>Covered ground floor seating</h4></figcaption>
           </figure>
           <figure class="space-card">
             <img src="assets/space/rooftop-open-air.jpg" alt="Open-air rooftop seating under a glass roof with brick planters and tables" width="1200" height="800" loading="lazy" decoding="async" />
-            <figcaption><span class="space-tag">Rooftop</span><h4>Open-air terrace</h4></figcaption>
+            <figcaption><span class="space-tag">Rooftop</span><h4>Open-air ground floor</h4></figcaption>
           </figure>
           <figure class="space-card">
-            <img src="assets/space/rooftop-wide.jpg" alt="Wide view of the rooftop terrace laid with tables and chairs" width="1200" height="800" loading="lazy" decoding="async" />
-            <figcaption><span class="space-tag">Rooftop</span><h4>The terrace, set for the night</h4></figcaption>
+            <img src="assets/space/rooftop-wide.jpg" alt="Wide view of the rooftop ground floor laid with tables and chairs" width="1200" height="800" loading="lazy" decoding="async" />
+            <figcaption><span class="space-tag">Rooftop</span><h4>The ground floor, set for the night</h4></figcaption>
           </figure>
           <figure class="space-card">
             <img src="assets/space/bar-counter.jpg" alt="Backlit bar counter with a painted mural and bottle display" width="1200" height="800" loading="lazy" decoding="async" />
@@ -2415,23 +2316,6 @@
          Example: const WHATSAPP_NUMBER = "919812345678";
          ============================================================ */
       var WHATSAPP_NUMBER = "919876543210";
-
-      /* ---------- Top contact bar ---------- */
-      var contactDigits = WHATSAPP_NUMBER.replace(/\D/g, '');
-      var contactDisplay = contactDigits.length === 12 && contactDigits.indexOf('91') === 0
-        ? '+91 ' + contactDigits.slice(2, 7) + ' ' + contactDigits.slice(7)
-        : '+' + contactDigits;
-      var contactGreeting = 'Hi, I would like to know more about the 31st December rooftop party at Modern Lunch Home Panvel.';
-
-      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-number]'), function (el) {
-        el.textContent = contactDisplay;
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-call]'), function (link) {
-        link.href = 'tel:+' + contactDigits;
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-whatsapp]'), function (link) {
-        link.href = 'https://wa.me/' + contactDigits + '?text=' + encodeURIComponent(contactGreeting);
-      });
 
       /* ---------- Header elevation ---------- */
       var head = document.getElementById('siteHead');
