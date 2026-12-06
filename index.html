@@ -270,6 +270,86 @@
     .nav-links a:hover::after { transform: scaleX(1); }
     .btn-sm { padding: 11px 19px; font-size: 0.6rem; letter-spacing: 0.14em; }
 
+    /* ---------- Contact bar ---------- */
+    .contact-bar {
+      position: relative;
+      z-index: 2;
+      padding-top: 78px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(154, 116, 24, 0.07), transparent 58%),
+        var(--obsidian);
+    }
+    .contact-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 32px;
+      padding-block: 12px;
+    }
+    .contact-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      min-width: 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .contact-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .contact-phone {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--bone);
+      border-bottom: 1px solid var(--line-gold);
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .contact-phone:hover { color: var(--gold); border-color: var(--gold); }
+    .contact-addr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-addr::before {
+      content: "";
+      width: 3px;
+      height: 3px;
+      flex: none;
+      border-radius: 50%;
+      background: rgba(36, 29, 18, 0.28);
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border: 1px solid var(--line-gold);
+      border-radius: 999px;
+      background: rgba(255, 252, 245, 0.72);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .contact-btn:hover {
+      border-color: var(--gold);
+      background: #fffdf8;
+      color: var(--gold);
+    }
+    .contact-btn svg { width: 13px; height: 13px; flex: none; }
+
     /* ---------- Hero ---------- */
     .hero {
       position: relative;
@@ -1169,6 +1249,7 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .head-inner { height: 70px; }
+      .contact-bar { padding-top: 70px; }
       .brand-logo { height: 54px; }
       .hero { padding-top: 118px; }
       .scroll-cue { display: none; }
@@ -1197,6 +1278,11 @@
       .dish-list { grid-template-columns: 1fr; }
       .dish-list li { padding: 12px 0; }
       .form-grid { grid-template-columns: 1fr; }
+      .contact-bar-inner { gap: 9px; padding-block: 11px; }
+      .contact-meta { gap: 3px 10px; }
+      .contact-addr { width: 100%; }
+      .contact-actions { width: 100%; }
+      .contact-btn { flex: 1 1 0; }
       .book-card { border-radius: 18px; }
       .exp-card { padding: 26px 22px; }
       .menu-title-row { flex-direction: column; gap: 6px; align-items: flex-start; }
@@ -1298,8 +1384,31 @@
   </header>
 
   <main id="main">
+    <!-- ================= CONTACT ================= -->
+    <section class="contact-bar" id="top" aria-label="Contact Modern Lunch Home Panvel">
+      <div class="shell contact-bar-inner">
+        <div class="contact-meta">
+          <span class="contact-label">Contact</span>
+          <a class="contact-phone" data-contact-call href="tel:+919876543210">
+            <span data-contact-number>+91 98765 43210</span>
+          </a>
+          <span class="contact-addr">Old Mumbai&ndash;Pune Highway, Panvel</span>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-btn" data-contact-whatsapp href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.03s.87 2.35 1 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" /></svg>
+            WhatsApp
+          </a>
+          <a class="contact-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Modern+Lunch+Home+Panvel" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z" /></svg>
+            Directions
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= HERO ================= -->
-    <section class="hero" id="top">
+    <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true">
         <img src="assets/hero-rooftop.jpg" alt="" width="1568" height="672" fetchpriority="high" />
       </div>
@@ -2311,6 +2420,23 @@
          Example: const WHATSAPP_NUMBER = "919812345678";
          ============================================================ */
       var WHATSAPP_NUMBER = "919876543210";
+
+      /* ---------- Top contact bar ---------- */
+      var contactDigits = WHATSAPP_NUMBER.replace(/\D/g, '');
+      var contactDisplay = contactDigits.length === 12 && contactDigits.indexOf('91') === 0
+        ? '+91 ' + contactDigits.slice(2, 7) + ' ' + contactDigits.slice(7)
+        : '+' + contactDigits;
+      var contactGreeting = 'Hi, I would like to know more about the 31st December rooftop party at Modern Lunch Home Panvel.';
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-number]'), function (el) {
+        el.textContent = contactDisplay;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-call]'), function (link) {
+        link.href = 'tel:+' + contactDigits;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-contact-whatsapp]'), function (link) {
+        link.href = 'https://wa.me/' + contactDigits + '?text=' + encodeURIComponent(contactGreeting);
+      });
 
       /* ---------- Header elevation ---------- */
       var head = document.getElementById('siteHead');
