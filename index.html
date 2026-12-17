@@ -302,6 +302,22 @@
       from { transform: scale(1.07); }
       to { transform: scale(1); }
     }
+    .hero-banner {
+      width: min(100%, 400px);
+      margin: 0 auto clamp(26px, 3.4vw, 38px);
+      overflow: hidden;
+      border: 1px solid rgba(154, 116, 24, 0.24);
+      border-radius: 22px;
+      background: #17130c;
+      box-shadow: 0 36px 90px -46px rgba(60, 46, 24, 0.75);
+    }
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1086 / 1448;
+      object-fit: cover;
+    }
     .hero-inner {
       max-width: 1020px;
       margin-inline: auto;
@@ -509,7 +525,7 @@
       overflow: hidden;
       border: 1px solid rgba(201, 162, 39, 0.16);
       border-radius: 16px;
-      background: #e9e0d1;
+      background: #ffffff;
       transition: transform 0.5s var(--ease), border-color 0.5s, box-shadow 0.5s;
     }
     .dish-card:hover {
@@ -523,20 +539,14 @@
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: cover;
+      background: #e9e0d1;
       transition: transform 0.9s var(--ease);
     }
     .dish-card:hover img { transform: scale(1.045); }
-    .dish-shade {
-      position: absolute;
-      inset: auto 0 0;
-      height: 68%;
-      background: linear-gradient(180deg, transparent, rgba(5, 5, 7, 0.9) 66%);
-      pointer-events: none;
-    }
     .dish-meta {
-      position: absolute;
-      inset: auto 0 0;
       padding: 14px 15px 16px;
+      background: #ffffff;
+      text-align: left;
     }
     .dish-tag {
       display: inline-block;
@@ -544,20 +554,19 @@
       padding: 3px 8px;
       border: 1px solid rgba(201, 162, 39, 0.42);
       border-radius: 999px;
-      background: rgba(8, 8, 10, 0.6);
+      background: rgba(201, 162, 39, 0.1);
       font-size: 0.54rem;
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #f0d79b;
-      backdrop-filter: blur(4px);
+      color: var(--gold);
     }
     .dish-meta h4 {
       font-family: var(--serif);
       font-weight: 500;
       font-size: 0.98rem;
       line-height: 1.3;
-      color: #f6f0e4;
+      color: var(--champagne);
     }
     .dish-note {
       margin-top: 13px;
@@ -1073,38 +1082,37 @@
       overflow: hidden;
       border: 1px solid rgba(154, 116, 24, 0.18);
       border-radius: 16px;
-      background: #e9e0d1;
+      background: #ffffff;
     }
     .space-card img {
+      display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 3 / 2;
       object-fit: cover;
+      background: #e9e0d1;
       transition: transform 0.9s var(--ease);
     }
     .space-card:hover img { transform: scale(1.04); }
     .space-card figcaption {
-      position: absolute;
-      inset: auto 0 0;
-      padding: 36px 15px 13px;
-      background: linear-gradient(180deg, transparent, rgba(20, 16, 10, 0.82) 62%);
-      pointer-events: none;
+      padding: 13px 15px 15px;
+      background: #ffffff;
     }
     .space-tag {
       display: inline-block;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-size: 0.54rem;
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #ecd49b;
+      color: var(--gold);
     }
     .space-card h4 {
       font-family: var(--serif);
       font-weight: 500;
       font-size: 0.98rem;
       line-height: 1.3;
-      color: #f7f1e4;
+      color: var(--champagne);
     }
     .room-note {
       display: flex;
@@ -1224,17 +1232,18 @@
     }
 
     @media (max-width: 640px) {
-      .space-grid { gap: 10px; }
-      .space-card figcaption { padding: 26px 11px 10px; }
-      .space-card h4 { font-size: 0.84rem; }
+      .hero-banner { width: 100%; border-radius: 18px; }
+      .space-grid { grid-template-columns: 1fr; gap: 16px; }
+      .space-card figcaption { padding: 13px 14px 15px; }
+      .space-card h4 { font-size: 1rem; }
       .space-tag { font-size: 0.52rem; letter-spacing: 0.12em; }
       .room-note { padding: 18px 16px; }
       .room-note h4 { font-size: 1.15rem; }
       .room-note p { font-size: 0.76rem; }
       .exp-grid { grid-template-columns: 1fr; }
-      .dish-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .dish-meta { padding: 10px 11px 12px; }
-      .dish-meta h4 { font-size: 0.84rem; }
+      .dish-gallery { grid-template-columns: 1fr; gap: 16px; }
+      .dish-meta { padding: 13px 14px 15px; }
+      .dish-meta h4 { font-size: 1rem; }
       .dish-tag { font-size: 0.52rem; letter-spacing: 0.12em; margin-bottom: 5px; }
       .brand-logo { height: 48px; }
       .foot-logo { width: 158px; }
@@ -1314,6 +1323,10 @@
 
       <div class="shell">
         <div class="hero-inner">
+          <figure class="hero-banner">
+            <img src="assets/hero-banner.jpg" alt="Rooftop set for the New Year party: candlelit tables, fairy lights, a Hello 2027 sign and a DJ stage" width="1086" height="1448" fetchpriority="high" />
+          </figure>
+
           <span class="badge">
             <span class="dot" aria-hidden="true"></span>
             Only 150 Spots Available <span class="sep" aria-hidden="true">|</span> Pre-Book Only
@@ -1705,313 +1718,156 @@
         </div>
 
         <div class="menu-title-row reveal">
-          <h3>From the Kitchen &amp; Bar</h3>
-          <span>Unlimited &middot; 31 December</span>
+          <h3>From the Kitchen</h3>
+          <span>Modern Lunch Home &middot; Panvel</span>
         </div>
 
-        <div class="dish-gallery reveal" aria-label="Photographs of every dish and drink on the menu">
+        <div class="dish-gallery reveal" aria-label="Photographs of dishes served at Modern Lunch Home, Panvel">
           <figure class="dish-card">
-            <img src="assets/soft-drinks.jpg" alt="Chilled soft drinks with ice and lemon on a rooftop table" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Welcome Drinks</span>
-              <h4>Soft Drinks</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/mocktail.jpg" alt="Mint and lime mocktail with crushed ice on the rooftop at night" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Welcome Drinks</span>
-              <h4>Mocktails</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/lemon-coriander-soup.jpg" alt="Pale golden lemon coriander soup with fresh coriander and lemon" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Soup</span>
-              <h4>Lemon Coriander Soup</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/chicken-burnt-garlic-soup.jpg" alt="Chicken broth with crisp burnt garlic and spring onion" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Soup</span>
-              <h4>Chicken Burnt Garlic Soup</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/hara-bhara-kabab.jpg" alt="Spinach and green pea kababs with mint chutney on a slate plate" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Starter</span>
-              <h4>Hara Bhara Kabab</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/mini-potato-vada.jpg" alt="Golden mini potato vada with green chutney and fried chilli" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Starter</span>
-              <h4>Mini Potato Vada</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/mushroom-stuffed-koliwada.jpg" alt="Crisp batter-fried stuffed mushrooms with chutney and lime" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Starter</span>
-              <h4>Mushroom Stuffed Koliwada</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/veg-crispy.jpg" alt="Crisp fried vegetables tossed in red chilli sauce with spring onion" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Starter</span>
-              <h4>Veg Crispy</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/paneer-chilli.jpg" alt="Chilli paneer with capsicum and onion in a sizzling black plate" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Starter</span>
-              <h4>Paneer Chilli</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/fish-koliwada.jpg" alt="Crisp golden fried fish koliwada with lime and green chutney" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/tandoori-chicken.webp" alt="Tandoori chicken with charred edges, onions and lemon" width="361" height="327" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Non-Veg Starter</span>
-              <h4>Fish Koliwada (Rawas)</h4>
+              <h4>Tandoori Chicken</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/chicken-kalimiri-kabab.jpg" alt="Black pepper chicken kababs with onion rings and mint chutney" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/chicken-skewers.webp" alt="Chicken skewers with green chutney and lemon" width="513" height="383" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Non-Veg Starter</span>
-              <h4>Chicken Kalimiri Kabab</h4>
+              <h4>Chicken Skewers</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/chicken-tandoori.jpg" alt="Charred tandoori chicken with lemon, onion rings and mint chutney" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/chilli-chicken.webp" alt="Chilli chicken with peppers and onions" width="812" height="799" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Non-Veg Starter</span>
-              <h4>Chicken Tandoori</h4>
+              <h4>Chilli Chicken</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/prawns-tawa.jpg" alt="Tawa prawns in a spicy red masala served in a copper pan" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/rava-fried-fish.webp" alt="Two pieces of rava fried fish on a banana leaf" width="531" height="463" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Non-Veg Starter</span>
-              <h4>Prawns Tawa</h4>
+              <span class="dish-tag">Seafood</span>
+              <h4>Rava Fried Fish</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/paneer-handi.jpg" alt="Paneer cubes in a creamy tomato gravy in a copper handi" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/prawns-ghee-roast.webp" alt="Prawns ghee roast with deep red masala and curry leaves" width="387" height="371" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Main</span>
-              <h4>Paneer Handi</h4>
+              <span class="dish-tag">Seafood</span>
+              <h4>Prawns Ghee Roast</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/veg-deewani-handi.jpg" alt="Mixed vegetable curry with a cream swirl in a copper handi" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/crab-malwani.webp" alt="Crab in a thick red Malwani masala" width="402" height="500" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Main</span>
-              <h4>Veg Deewani Handi</h4>
+              <span class="dish-tag">Seafood</span>
+              <h4>Crab Malwani</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/dal-tadka.jpg" alt="Yellow dal with a ghee tempering of cumin, garlic and red chilli" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/fried-squid.webp" alt="Crisp fried squid rings with green chutney" width="381" height="381" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Veg Main</span>
-              <h4>Dal Tadka</h4>
+              <span class="dish-tag">Seafood</span>
+              <h4>Fried Squid</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/mutton-roganjosh.jpg" alt="Dark red mutton rogan josh with coriander in a copper bowl" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/grilled-whole-fish.webp" alt="Whole grilled fish with lemon and parsley on a white plate" width="374" height="667" loading="lazy" decoding="async" />
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Seafood</span>
+              <h4>Grilled Whole Fish</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/fish-thali.webp" alt="Fish thali with fried fish, rice, curry, papad and chapati on a banana leaf" width="448" height="333" loading="lazy" decoding="async" />
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Seafood</span>
+              <h4>Fish Thali</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/seafood-platter.webp" alt="A generous seafood platter of fried fish, prawns, squid and crab served on banana leaf" width="406" height="621" loading="lazy" decoding="async" />
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Seafood</span>
+              <h4>Seafood Platter</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/chicken-sukka.webp" alt="Chicken sukka with coconut and red chilli masala" width="308" height="308" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Non-Veg Main</span>
-              <h4>Mutton Roganjosh</h4>
+              <h4>Chicken Sukka</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/chicken-handi.jpg" alt="Chicken curry in a thick brown onion gravy in a copper handi" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/chicken-ghee-roast.webp" alt="Chicken ghee roast served with neer dosa" width="390" height="357" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Non-Veg Main</span>
-              <h4>Chicken Handi</h4>
+              <h4>Chicken Ghee Roast</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/roti-naan-paratha.jpg" alt="Basket of butter naan, tandoori roti and laccha paratha" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/butter-chicken.webp" alt="Butter chicken in a rich orange gravy with cream" width="312" height="316" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Breads &amp; Noodles</span>
-              <h4>Roti / Naan / Paratha</h4>
+              <span class="dish-tag">Non-Veg Main</span>
+              <h4>Butter Chicken</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/jeera-rice.jpg" alt="Basmati rice tossed with cumin and fried onion" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/chicken-biryani.webp" alt="Chicken biryani served in a brass handi" width="439" height="356" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Breads &amp; Noodles</span>
-              <h4>Jeera Rice</h4>
+              <span class="dish-tag">Rice</span>
+              <h4>Chicken Biryani</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/biryani-rice.jpg" alt="Saffron biryani rice with fried onion and mint in a handi" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/tandoori-breads.webp" alt="A basket of butter naan and tandoori breads" width="454" height="421" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Breads &amp; Noodles</span>
-              <h4>Biryani Rice</h4>
+              <span class="dish-tag">Breads</span>
+              <h4>Tandoori Breads</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/schezwan-noodles.jpg" alt="Schezwan hakka noodles with peppers, cabbage and spring onion" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/penne-pasta.webp" alt="Penne pasta in a creamy sauce" width="459" height="393" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Breads &amp; Noodles</span>
-              <h4>Schezwan Noodles</h4>
+              <span class="dish-tag">Veg Main</span>
+              <h4>Penne Pasta</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/papad-chatni-achaar.jpg" alt="Crisp papad with green chutney and mango pickle" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/vegetable-cutlets.webp" alt="Vegetable cutlets with green chutney" width="455" height="440" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
-              <span class="dish-tag">Sides &amp; Salads</span>
-              <h4>Papad / Chatni / Achaar</h4>
+              <span class="dish-tag">Veg Starter</span>
+              <h4>Vegetable Cutlets</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/green-salad.jpg" alt="Cucumber, onion, tomato and lemon on a chilled plate" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/sizzling-platter.webp" alt="A sizzling platter of meat and vegetables" width="399" height="565" loading="lazy" decoding="async" />
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Starters</span>
+              <h4>Sizzling Platter</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/french-fries.webp" alt="Golden french fries" width="374" height="353" loading="lazy" decoding="async" />
+            <figcaption class="dish-meta">
+              <span class="dish-tag">Starters</span>
+              <h4>French Fries</h4>
+            </figcaption>
+          </figure>
+          <figure class="dish-card">
+            <img src="assets/mixed-salad.webp" alt="A fresh mixed salad with lettuce and vegetables" width="439" height="460" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Sides &amp; Salads</span>
               <h4>Green Salad</h4>
             </figcaption>
           </figure>
           <figure class="dish-card">
-            <img src="assets/russian-salad.jpg" alt="Creamy Russian salad of apple, pineapple, potato and peas" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Sides &amp; Salads</span>
-              <h4>Russian Salad</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/boiled-peanut-chaat.jpg" alt="Boiled peanut chaat with onion, tomato, coriander and lime" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Sides &amp; Salads</span>
-              <h4>Boiled Peanut Chaat</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/boondi-raita.jpg" alt="Yogurt with golden boondi, roasted cumin and coriander" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Sides &amp; Salads</span>
-              <h4>Boondi Raita</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/ice-cream.jpg" alt="Scoops of vanilla, chocolate and mango ice cream in a glass bowl" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
+            <img src="assets/kulfi.webp" alt="Kulfi slices garnished with nuts" width="344" height="233" loading="lazy" decoding="async" />
             <figcaption class="dish-meta">
               <span class="dish-tag">Dessert</span>
-              <h4>Ice Cream</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/gajar-halwa.jpg" alt="Warm gajar halwa topped with pistachio and almond in a clay bowl" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Dessert</span>
-              <h4>Gajar Halwa</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/caramel-custard.jpg" alt="Caramel custard in a pool of amber caramel on a white plate" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Dessert</span>
-              <h4>Caramel Custard</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/fresh-cut-fruit.jpg" alt="Platter of watermelon, pineapple, papaya and grapes" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Dessert</span>
-              <h4>Fresh Cut Fruit</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/beer.jpg" alt="Chilled pint of golden lager with a frothy head at the bar" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Pint Beer</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/whisky.jpg" alt="Whisky on the rocks in a crystal tumbler at the bar" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Whisky</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/rum.jpg" alt="Dark rum with cola over ice and a lime wheel" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Rum</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/vodka.jpg" alt="Chilled vodka over ice with a lime wedge" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Vodka</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/brandy.jpg" alt="Brandy in a snifter glass glowing amber against a dark bar" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Brandy</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/wine.jpg" alt="A glass of red and a glass of white wine on a dark table" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Wine</h4>
-            </figcaption>
-          </figure>
-          <figure class="dish-card">
-            <img src="assets/breezer.jpg" alt="Breezer poured over ice with a fruit slice garnish" width="720" height="720" loading="lazy" decoding="async" />
-            <span class="dish-shade" aria-hidden="true"></span>
-            <figcaption class="dish-meta">
-              <span class="dish-tag">Premium Bar</span>
-              <h4>Breezer</h4>
+              <h4>Kulfi</h4>
             </figcaption>
           </figure>
         </div>
