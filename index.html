@@ -1014,6 +1014,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
+    #guestCounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .count-grid .field label {
       font-size: 0.6rem;
       letter-spacing: 0.14em;
@@ -1279,6 +1280,7 @@
     }
 
     @media (max-width: 860px) {
+      #experience { display: none; }
       .nav-links { display: none; }
       .head-inner { height: 70px; }
       .brand-logo { height: 54px; }
@@ -1332,6 +1334,7 @@
       .hero-banner { width: 100%; max-width: 100%; border-radius: 18px; }
       .loc-actions { flex-direction: column; align-items: stretch; }
       .loc-actions .btn { width: 100%; }
+      #guestCounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .space-grid { grid-template-columns: 1fr; gap: 16px; }
       .space-card figcaption { padding: 13px 14px 15px; }
       .space-card h4 { font-size: 1rem; }
@@ -1528,9 +1531,26 @@
                         <option value="15">15</option>
                       </select>
                     </div>
+                    <div class="field">
+                      <label for="guestChildren">Children</label>
+                      <select id="guestChildren" name="children" aria-describedby="guestErr">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                      </select>
+                    </div>
                   </div>
                   <p class="guest-total" id="guestTotal" aria-live="polite">Total guests: <strong id="guestTotalValue">1</strong></p>
-                  <p class="guest-hint">Add at least one guest. One couple counts as two guests.</p>
+                  <p class="guest-hint">Add at least one adult or couple. One couple counts as two guests.</p>
+                  <p class="guest-hint">Children up to 3 years are free. Children aged 4 to 10 years are charged half. Children above 10 years are charged full.</p>
                   <p class="err" id="guestErr" role="alert" hidden></p>
                 </fieldset>
 
@@ -2409,6 +2429,7 @@
       var drinkCounts = document.getElementById('drinkCounts');
       var adultInput = document.getElementById('guestAdults');
       var coupleInput = document.getElementById('guestCouples');
+      var childInput = document.getElementById('guestChildren');
       var vegInput = document.getElementById('foodVeg');
       var nonVegInput = document.getElementById('foodNonVeg');
       var withDrinksInput = document.getElementById('drinkWith');
@@ -2448,10 +2469,11 @@
       function updateGuestTotal() {
         var adults = Number(adultInput.value) || 0;
         var couples = Number(coupleInput.value) || 0;
-        if (guestTotalValue) guestTotalValue.textContent = String(adults + couples * 2);
+        var children = Number(childInput.value) || 0;
+        if (guestTotalValue) guestTotalValue.textContent = String(adults + couples * 2 + children);
       }
 
-      [adultInput, coupleInput].forEach(function (select) {
+      [adultInput, coupleInput, childInput].forEach(function (select) {
         select.addEventListener('change', function () {
           clearError(guestCounts, guestErr);
           updateGuestTotal();
@@ -2473,7 +2495,9 @@
         var phone = digitsOnly(phoneInput.value);
         var adults = Number(adultInput.value) || 0;
         var couples = Number(coupleInput.value) || 0;
+        var children = Number(childInput.value) || 0;
         var guests = adults + couples * 2;
+        var totalGuests = guests + children;
         var veg = Number(vegInput.value) || 0;
         var nonVeg = Number(nonVegInput.value) || 0;
         var withDrinks = Number(withDrinksInput.value) || 0;
@@ -2535,7 +2559,8 @@
           '*Phone:* ' + phone,
           '*Adults:* ' + adults,
           '*Couple:* ' + couples,
-          '*Total Guests:* ' + guests,
+          '*Children:* ' + children,
+          '*Total Guests:* ' + totalGuests,
           '*Veg:* ' + veg,
           '*Non-Veg:* ' + nonVeg,
           '*With Drinks:* ' + withDrinks,
